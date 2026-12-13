@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Shree Balaji Medical Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --apple-bg: #F5F5F7;
+      --apple-surface: #FFFFFF;
+      --apple-ink: #1D1D1F;
+      --apple-secondary: #6E6E73;
+      --apple-tertiary: #86868B;
+      --apple-blue: #0071E3;
+      --apple-hairline: rgba(0, 0, 0, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans Devanagari", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--apple-bg);
+      color: var(--apple-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(0, 113, 227, 0.15);
+      color: var(--apple-blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout */
+    .page-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 40px 24px 24px;
+      }
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Top Back Link + Page Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 0.78;
+    }
+
+    .back-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .contact-hero {
+      padding: 0 4px;
+      margin-bottom: 2px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--apple-ink);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--apple-secondary);
+      line-height: 1.45;
+    }
+
+    .section-label {
+      margin: 0 0 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--apple-tertiary);
+    }
+
+    /* Quick Action Strip */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quick-action-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      padding: 14px 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--apple-ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .quick-action-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--apple-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--apple-blue);
+    }
+
+    .quick-action-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .quick-action-icon.whatsapp {
+      color: #25D366;
+      background-color: rgba(37, 211, 102, 0.1);
+    }
+
+    .quick-action-icon.instagram {
+      color: var(--apple-ink);
+    }
+
+    .quick-action-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-ink);
+    }
+
+    /* Apple Grouped Card */
+    .grouped-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .list-row {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row-address {
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .row-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .row-label {
+      font-size: 13px;
+      color: var(--apple-secondary);
+      flex-shrink: 0;
+    }
+
+    .row-hint {
+      font-size: 11px;
+      color: var(--apple-tertiary);
+    }
+
+    .row-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+      text-align: right;
+    }
+
+    .row-link:hover {
+      text-decoration: underline;
+    }
+
+    .row-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .row-link svg.whatsapp-icon {
+      color: #25D366;
+    }
+
+    .row-address-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 70%;
+    }
+
+    .row-value-address {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .map-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 32px;
+      padding: 18px 4px 8px;
+      border-top: 1px solid var(--apple-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .footer-page-link {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--apple-tertiary);
+      text-decoration: none;
+      outline: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-page-link:hover,
+    .footer-page-link.active {
+      color: var(--apple-ink);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <div class="top-bar">
+        
+      </div>
+
+      <div class="card-stack">
+        <div class="contact-hero">
+          <h1 class="page-title">Contact</h1>
+          <p id="contact-store-subtitle" class="page-subtitle">Shree Balaji Medical Store</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" aria-label="Quick Contact Actions">
+          <a id="action-call" href="tel:+919839042110" class="quick-action-card">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </span>
+            <span class="quick-action-label">Call</span>
+          </a>
+
+          <a id="action-whatsapp" href="https://wa.me/919839042110" target="_blank" rel="noopener noreferrer"
+            class="quick-action-card">
+            <span class="quick-action-icon whatsapp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.484.234.563.359.078.125.078.734-.172 1.438z" />
+              </svg>
+            </span>
+            <span class="quick-action-label">WhatsApp</span>
+          </a>
+
+          <a id="action-instagram" href="https://instagram.com/shreebalajimedical" target="_blank"
+            rel="noopener noreferrer" class="quick-action-card">
+            <span class="quick-action-icon instagram" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="quick-action-label">Instagram</span>
+          </a>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div>
+          <p class="section-label">Direct Contact</p>
+          <section class="grouped-card">
+            <div class="list-row">
+              <span class="row-label">Drug Store Phone</span>
+              <a id="contact-phone" href="tel:+919839042110" class="row-link">+91 98390 42110</a>
+            </div>
+
+            <div id="contact-pharmacist-phone-row" class="list-row">
+              <span class="row-label">Pharmacist Phone</span>
+              <a id="contact-pharmacist-phone" href="tel:+919839042111" class="row-link">+91 98390 42111</a>
+            </div>
+
+            <div class="list-row">
+              <span class="row-label">WhatsApp</span>
+              <a id="contact-whatsapp" href="https://wa.me/919839042110" target="_blank" rel="noopener noreferrer"
+                class="row-link">
+               
+                <span id="contact-whatsapp-text">+91 98390 42110</span>
+              </a>
+            </div>
+
+            <div id="contact-instagram-row" class="list-row">
+              <span class="row-label">Insta ID</span>
+              <a id="contact-instagram" href="https://instagram.com/shreebalajimedical" target="_blank"
+                rel="noopener noreferrer" class="row-link">@shreebalajimedical</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Store Address Card -->
+        <div>
+          <p class="section-label">Visit Store</p>
+          <section class="grouped-card">
+            <div class="list-row list-row-address">
+              <span class="row-label">Address</span>
+              <div class="row-address-wrap">
+                <a id="contact-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Shree%20Balaji%20Medical%20Store%2C%20Near%20Aminabad%20Market%2C%20Lucknow%2C%20Uttar%20Pradesh%20226018"
+                  target="_blank" rel="noopener noreferrer" class="map-link">
+                  <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                  <span>Open in Google Maps</span>
+                </a>
+                <span id="contact-address" class="row-value-address">
+                  Near Aminabad Market, Lucknow, Uttar Pradesh – 226018
+                </span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Matches Main Portal) -->
+    <footer class="page-footer">
+      <a href="contact.html" class="footer-page-link active" aria-current="page">Contact</a>
+      <a href="admin.html" class="footer-page-link">Admin</a>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY_PROFILE = 'calibro_admin_profile_v1';
+
+    const defaultContactState = {
+      storeName: 'Shree Balaji Medical Store',
+      address: 'Near Aminabad Market, Lucknow, Uttar Pradesh – 226018',
+      mapUrl: '',
+      phone: '+91 98390 42110',
+      pharmacistPhone: '+91 98390 42111',
+      whatsapp: '+91 98390 42110',
+      instagram: '@shreebalajimedical',
+    };
+
+    function loadContactState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROFILE);
+        if (!raw) return { ...defaultContactState };
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaultContactState, ...parsed };
+        if (!parsed.pharmacistPhone && parsed.phoneSecondary) {
+          merged.pharmacistPhone = parsed.phoneSecondary;
+        }
+        return merged;
+      } catch {
+        return { ...defaultContactState };
+      }
+    }
+
+    function syncContactPage() {
+      const data = loadContactState();
+      const phoneClean = (data.phone || '').replace(/\s+/g, '');
+      const pharmacistClean = (data.pharmacistPhone || '').replace(/\s+/g, '');
+      const waDigits = (data.whatsapp || '').replace(/\D/g, '');
+      const igHandle = (data.instagram || '').replace(/^@/, '').trim();
+
+      document.title = `Contact — ${data.storeName}`;
+      document.getElementById('contact-store-subtitle').textContent = data.storeName;
+
+      const phoneEl = document.getElementById('contact-phone');
+      phoneEl.textContent = data.phone;
+      phoneEl.href = `tel:${phoneClean}`;
+      document.getElementById('action-call').href = `tel:${phoneClean || pharmacistClean}`;
+
+      const pharmacistRow = document.getElementById('contact-pharmacist-phone-row');
+      const pharmacistEl = document.getElementById('contact-pharmacist-phone');
+      if (data.pharmacistPhone && data.pharmacistPhone.trim()) {
+        pharmacistRow.classList.remove('hidden');
+        pharmacistEl.textContent = data.pharmacistPhone;
+        pharmacistEl.href = `tel:${pharmacistClean}`;
+      } else {
+        pharmacistRow.classList.add('hidden');
+      }
+
+      const waHref = `https://wa.me/${waDigits}`;
+      document.getElementById('contact-whatsapp-text').textContent = data.whatsapp;
+      document.getElementById('contact-whatsapp').href = waHref;
+      document.getElementById('action-whatsapp').href = waHref;
+
+      const igRow = document.getElementById('contact-instagram-row');
+      const igAction = document.getElementById('action-instagram');
+      if (igHandle) {
+        const igHref = `https://instagram.com/${igHandle}`;
+        igRow.classList.remove('hidden');
+        igAction.classList.remove('hidden');
+        document.getElementById('contact-instagram').textContent = `@${igHandle}`;
+        document.getElementById('contact-instagram').href = igHref;
+        igAction.href = igHref;
+      } else {
+        igRow.classList.add('hidden');
+        igAction.classList.add('hidden');
+      }
+
+      document.getElementById('contact-address').textContent = data.address;
+      const mapQuery = encodeURIComponent(`${data.storeName}, ${data.address}`);
+      document.getElementById('contact-map-link').href =
+        data.mapUrl || `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+    }
+
+    syncContactPage();
+  </script>
+</body>
+
+</html>

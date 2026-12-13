@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Page — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin-shared.css" />
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <div class="view-stack">
+        <h1 class="page-title">
+          <a href="admin.html" class="page-back-link" title="Back to Admin">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Contact Page</span>
+          </a>
+        </h1>
+
+        <form id="contact-form" class="view-stack" onsubmit="saveContactForm(event)">
+          <div>
+            <p class="section-label">Store Contact Details</p>
+            <section class="grouped-card">
+              <div class="fields-body">
+                <div class="field-grid">
+                  <div class="field-group">
+                    <label for="input-contact-phone" class="field-label">Drug Store Phone No.</label>
+                    <input id="input-contact-phone" type="tel" required class="field-input"
+                      placeholder="+91 98390 42110" />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="input-contact-pharmacist-phone" class="field-label">Pharmacist Phone No.</label>
+                    <input id="input-contact-pharmacist-phone" type="tel" required class="field-input"
+                      placeholder="+91 98390 42111" />
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field-group">
+                    <label for="input-contact-whatsapp" class="field-label">WhatsApp Number</label>
+                    <input id="input-contact-whatsapp" type="tel" required class="field-input"
+                      placeholder="+91 98390 42110" />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="input-contact-instagram" class="field-label">Insta ID</label>
+                    <input id="input-contact-instagram" type="text" class="field-input"
+                      placeholder="@shreebalajimedical" />
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="btn-row">
+            <button id="contact-reset-btn" type="button" onclick="populateContactForm()"
+              class="btn-pill btn-pill-ghost hidden">Reset</button>
+            <button type="submit" class="btn-pill btn-pill-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="admin-shared.js"></script>
+  <script>
+    let profileState = loadProfileState();
+
+    function isContactDirty() {
+      return (
+        document.getElementById('input-contact-phone').value !== (profileState.phone || '') ||
+        document.getElementById('input-contact-pharmacist-phone').value !== (profileState.pharmacistPhone || '') ||
+        document.getElementById('input-contact-whatsapp').value !== (profileState.whatsapp || '') ||
+        document.getElementById('input-contact-instagram').value !== (profileState.instagram || '')
+      );
+    }
+
+    function updateContactResetVisibility() {
+      const resetBtn = document.getElementById('contact-reset-btn');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !isContactDirty());
+    }
+
+    function populateContactForm() {
+      document.getElementById('input-contact-phone').value = profileState.phone || '';
+      document.getElementById('input-contact-pharmacist-phone').value = profileState.pharmacistPhone || '';
+      document.getElementById('input-contact-whatsapp').value = profileState.whatsapp || '';
+      document.getElementById('input-contact-instagram').value = profileState.instagram || '';
+      updateContactResetVisibility();
+    }
+
+    function saveContactForm(event) {
+      event.preventDefault();
+      profileState = {
+        ...profileState,
+        phone: document.getElementById('input-contact-phone').value.trim(),
+        pharmacistPhone: document.getElementById('input-contact-pharmacist-phone').value.trim(),
+        whatsapp: document.getElementById('input-contact-whatsapp').value.trim(),
+        instagram: document.getElementById('input-contact-instagram').value.trim(),
+      };
+      persistProfile(profileState);
+      populateContactForm();
+      showToast('Contact saved');
+    }
+
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('input', updateContactResetVisibility);
+    contactForm.addEventListener('change', updateContactResetVisibility);
+
+    populateContactForm();
+  </script>
+</body>
+
+</html>

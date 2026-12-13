@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage License — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin-shared.css" />
+  <style>
+    .photo-row {
+      padding: 24px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .profile-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      background-color: var(--apple-bg);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .profile-avatar:hover {
+      opacity: 0.88;
+      transform: scale(1.02);
+    }
+
+    .profile-avatar img,
+    .profile-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Additional Settings Dropdown */
+    .accordion-trigger {
+      width: 100%;
+      padding: 15px 20px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: rgba(245, 245, 247, 0.65);
+    }
+
+    .accordion-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      border-top: 1px solid var(--apple-hairline);
+    }
+
+    /* Fixed Prefix Input (medstore.in/@userid) */
+    .prefix-input-group {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.11);
+      background-color: #F9F9FB;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prefix-input-group:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .prefix-input-group:focus-within {
+      background-color: var(--apple-surface);
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .input-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 0 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--apple-secondary);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .prefix-input-field {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px 10px 1px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--apple-ink);
+      outline: none;
+    }
+
+    .prefix-input-field::placeholder {
+      color: var(--apple-tertiary);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <div class="view-stack">
+        <h1 class="page-title">
+          <a href="admin.html" class="page-back-link" title="Back to Admin">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Manage License</span>
+          </a>
+        </h1>
+
+        <form id="profile-form" class="view-stack" onsubmit="saveProfileForm(event)">
+          <!-- Pharmacist Card -->
+          <section class="grouped-card">
+            <div class="photo-row">
+              <div class="profile-avatar" onclick="document.getElementById('photo-upload-input').click()"
+                title="Change photo">
+                <img id="admin-pharmacist-img" alt="Pharmacist preview" class="hidden" />
+                <svg id="admin-pharmacist-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <rect width="160" height="160" fill="#F5F5F7" />
+                  <path d="M66 86 L66 110 L94 110 L94 86 Z" fill="#C6865C" />
+                  <path d="M46 114 L80 150 L114 114 L96 104 L64 104 Z" fill="#1D4ED8" />
+                  <path d="M24 160 C26 126 44 110 64 104 L80 142 L96 104 C116 110 134 126 136 160 Z"
+                    fill="#FFFFFF" stroke="#E5E5EA" stroke-width="2" />
+                  <ellipse cx="51" cy="66" rx="5" ry="8" fill="#C6865C" />
+                  <ellipse cx="109" cy="66" rx="5" ry="8" fill="#C6865C" />
+                  <path d="M53 58 C53 38 107 38 107 58 C107 84 95 96 80 96 C65 96 53 84 53 58 Z"
+                    fill="#D4956A" />
+                  <path d="M51 60 C50 34 67 26 82 27 C99 28 110 38 109 60 C107 48 100 42 91 41 C78 40 63 43 53 60 Z"
+                    fill="#1D1D1F" />
+                  <circle cx="67.5" cy="63.5" r="2.3" fill="#1D1D1F" />
+                  <circle cx="92.5" cy="63.5" r="2.3" fill="#1D1D1F" />
+                  <rect x="58" y="58" width="18" height="11" rx="3" fill="none" stroke="#3A3A3C"
+                    stroke-width="1.5" />
+                  <rect x="84" y="58" width="18" height="11" rx="3" fill="none" stroke="#3A3A3C"
+                    stroke-width="1.5" />
+                  <line x1="76" y1="63" x2="84" y2="63" stroke="#3A3A3C" stroke-width="1.5" />
+                  <path d="M72 83 Q80 88 88 83" stroke="#7C2D12" stroke-width="1.8" fill="none"
+                    stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div class="photo-actions">
+                <input id="photo-upload-input" type="file" accept="image/*" class="hidden"
+                  onchange="handlePhotoUpload(event)" />
+                <button type="button" onclick="document.getElementById('photo-upload-input').click()"
+                  class="btn-pill btn-pill-blue-ghost btn-pill-sm">Change Photo</button>
+                <button id="remove-photo-btn" type="button" onclick="removePharmacistPhoto()"
+                  class="btn-pill btn-pill-danger btn-pill-sm hidden">Remove</button>
+              </div>
+            </div>
+
+            <div class="fields-body">
+              <div class="field-group">
+                <label for="input-pharmacist-name" class="field-label">Pharmacist Name</label>
+                <input id="input-pharmacist-name" type="text" required class="field-input" />
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="input-pharmacist-qual" class="field-label">Qualification</label>
+                  <input id="input-pharmacist-qual" type="text" required class="field-input" />
+                </div>
+
+                <div class="field-group">
+                  <label for="input-pharmacist-reg" class="field-label">UPSPC Reg. No.</label>
+                  <input id="input-pharmacist-reg" type="text" required class="field-input field-input-mono" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Store & Drug Licence Card -->
+          <div>
+            <p class="section-label">Store &amp; Drug Licence</p>
+            <section class="grouped-card">
+              <div class="fields-body">
+                <div class="field-grid">
+                  <div class="field-group">
+                    <label for="input-store-name" class="field-label">Shop Name</label>
+                    <input id="input-store-name" type="text" required class="field-input" />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="input-valid-till" class="field-label">Valid Till</label>
+                    <input id="input-valid-till" type="text" required class="field-input" />
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field-group">
+                    <label for="input-form20" class="field-label">Form 20</label>
+                    <input id="input-form20" type="text" required class="field-input field-input-mono" />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="input-form21" class="field-label">Form 21</label>
+                    <input id="input-form21" type="text" required class="field-input field-input-mono" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-address" class="field-label">Address</label>
+                  <textarea id="input-address" required class="field-input"
+                    placeholder="Near landmark, City, State – Pincode"></textarea>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Additional Settings Dropdown -->
+          <section class="grouped-card">
+            <button id="additional-settings-toggle" type="button" class="accordion-trigger"
+              aria-expanded="false" aria-controls="additional-settings-panel" onclick="toggleAdditionalSettings()">
+              <span>Additional Settings</span>
+              <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="additional-settings-panel" class="accordion-panel hidden">
+              <div class="fields-body">
+                <div class="field-group">
+                  <label for="input-pharmacist-phone" class="field-label">Pharmacist Phone No.</label>
+                  <input id="input-pharmacist-phone" type="tel" required class="field-input"
+                    placeholder="+91 98390 42111" />
+                </div>
+
+                <div class="field-group">
+                  <label for="input-portal-userid" class="field-label">Public Link</label>
+                  <div class="prefix-input-group">
+                    <span class="input-prefix" aria-hidden="true">medstore.in/@</span>
+                    <input id="input-portal-userid" type="text" required class="prefix-input-field"
+                      placeholder="userid" autocomplete="off" spellcheck="false" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-map-url" class="field-label">Google Maps Link</label>
+                  <input id="input-map-url" type="url" class="field-input"
+                    placeholder="https://maps.google.com/..." />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="btn-row">
+            <button id="profile-reset-btn" type="button" onclick="populateProfileForm()"
+              class="btn-pill btn-pill-ghost hidden">Reset</button>
+            <button type="submit" class="btn-pill btn-pill-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="admin-shared.js"></script>
+  <script>
+    let profileState = loadProfileState();
+    let draftPhotoDataUrl = profileState.pharmacistPhotoDataUrl || null;
+
+    function toggleAdditionalSettings() {
+      const btn = document.getElementById('additional-settings-toggle');
+      const panel = document.getElementById('additional-settings-panel');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      panel.classList.toggle('hidden', isExpanded);
+    }
+
+    function renderPhotoPreview() {
+      const img = document.getElementById('admin-pharmacist-img');
+      const svg = document.getElementById('admin-pharmacist-svg');
+      const removeBtn = document.getElementById('remove-photo-btn');
+      if (draftPhotoDataUrl) {
+        img.src = draftPhotoDataUrl;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+        svg.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+      }
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        draftPhotoDataUrl = loadEvent.target.result;
+        renderPhotoPreview();
+        updateProfileResetVisibility();
+        showToast('Photo loaded — click Save Changes to keep');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePharmacistPhoto() {
+      draftPhotoDataUrl = null;
+      document.getElementById('photo-upload-input').value = '';
+      renderPhotoPreview();
+      updateProfileResetVisibility();
+    }
+
+    function isProfileDirty() {
+      return (
+        document.getElementById('input-pharmacist-name').value !== (profileState.pharmacistName || '') ||
+        document.getElementById('input-pharmacist-phone').value !== (profileState.pharmacistPhone || '') ||
+        document.getElementById('input-pharmacist-qual').value !== (profileState.pharmacistQual || '') ||
+        document.getElementById('input-pharmacist-reg').value !== (profileState.pharmacistReg || '') ||
+        document.getElementById('input-store-name').value !== (profileState.storeName || '') ||
+        document.getElementById('input-valid-till').value !== (profileState.validTill || '') ||
+        document.getElementById('input-form20').value !== (profileState.form20 || '') ||
+        document.getElementById('input-form21').value !== (profileState.form21 || '') ||
+        document.getElementById('input-address').value !== (profileState.address || '') ||
+        extractPublicUserId(document.getElementById('input-portal-userid').value) !==
+          extractPublicUserId(profileState.portalUrl || defaultProfile.portalUrl) ||
+        document.getElementById('input-map-url').value !== (profileState.mapUrl || '') ||
+        (draftPhotoDataUrl || null) !== (profileState.pharmacistPhotoDataUrl || null)
+      );
+    }
+
+    function updateProfileResetVisibility() {
+      const resetBtn = document.getElementById('profile-reset-btn');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !isProfileDirty());
+    }
+
+    function populateProfileForm() {
+      draftPhotoDataUrl = profileState.pharmacistPhotoDataUrl || null;
+      document.getElementById('photo-upload-input').value = '';
+      document.getElementById('input-pharmacist-name').value = profileState.pharmacistName;
+      document.getElementById('input-pharmacist-phone').value = profileState.pharmacistPhone || '';
+      document.getElementById('input-pharmacist-qual').value = profileState.pharmacistQual;
+      document.getElementById('input-pharmacist-reg').value = profileState.pharmacistReg;
+      document.getElementById('input-store-name').value = profileState.storeName;
+      document.getElementById('input-valid-till').value = profileState.validTill;
+      document.getElementById('input-form20').value = profileState.form20;
+      document.getElementById('input-form21').value = profileState.form21;
+      document.getElementById('input-address').value = profileState.address;
+      document.getElementById('input-portal-userid').value = extractPublicUserId(
+        profileState.portalUrl || defaultProfile.portalUrl
+      );
+      document.getElementById('input-map-url').value = profileState.mapUrl || '';
+      renderPhotoPreview();
+      updateProfileResetVisibility();
+    }
+
+    function saveProfileForm(event) {
+      event.preventDefault();
+      profileState = {
+        ...profileState,
+        pharmacistName: document.getElementById('input-pharmacist-name').value.trim(),
+        pharmacistPhone: document.getElementById('input-pharmacist-phone').value.trim(),
+        pharmacistQual: document.getElementById('input-pharmacist-qual').value.trim(),
+        pharmacistReg: document.getElementById('input-pharmacist-reg').value.trim(),
+        storeName: document.getElementById('input-store-name').value.trim(),
+        validTill: document.getElementById('input-valid-till').value.trim(),
+        form20: document.getElementById('input-form20').value.trim(),
+        form21: document.getElementById('input-form21').value.trim(),
+        address: document.getElementById('input-address').value.trim(),
+        portalUrl: formatPublicLink(document.getElementById('input-portal-userid').value),
+        mapUrl: document.getElementById('input-map-url').value.trim(),
+        pharmacistPhotoDataUrl: draftPhotoDataUrl,
+      };
+      persistProfile(profileState);
+      populateProfileForm();
+      showToast('License saved');
+    }
+
+    document.getElementById('input-portal-userid').addEventListener('blur', function () {
+      const cleaned = extractPublicUserId(this.value);
+      if (cleaned) this.value = cleaned;
+      updateProfileResetVisibility();
+    });
+
+    document.getElementById('additional-settings-panel').addEventListener(
+      'invalid',
+      function () {
+        document.getElementById('additional-settings-toggle').setAttribute('aria-expanded', 'true');
+        this.classList.remove('hidden');
+      },
+      true
+    );
+
+    const profileForm = document.getElementById('profile-form');
+    profileForm.addEventListener('input', updateProfileResetVisibility);
+    profileForm.addEventListener('change', updateProfileResetVisibility);
+
+    populateProfileForm();
+  </script>
+</body>
+
+</html>

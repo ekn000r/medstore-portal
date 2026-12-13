@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download QR — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin-shared.css" />
+  <style>
+    .qr-card-body {
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .qr-frame {
+      padding: 14px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #admin-qr-canvas {
+      display: block;
+      width: 200px;
+      height: 200px;
+      image-rendering: pixelated;
+    }
+
+    .qr-store-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .qr-store-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--apple-ink);
+    }
+
+    .qr-portal-url {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--apple-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <div class="view-stack">
+        <h1 class="page-title">
+          <a href="admin.html" class="page-back-link" title="Back to Admin">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Download QR</span>
+          </a>
+        </h1>
+
+        <section class="grouped-card">
+          <div class="qr-card-body">
+            <div class="qr-frame">
+              <canvas id="admin-qr-canvas" width="200" height="200"></canvas>
+            </div>
+
+            <div class="qr-store-meta">
+              <p id="admin-qr-store-name" class="qr-store-name">Shree Balaji Medical Store</p>
+              <p id="admin-qr-portal-url" class="qr-portal-url">medstore.in/@shreebalajimedical</p>
+            </div>
+
+            <div class="qr-actions">
+              <button type="button" onclick="copyAdminPortalUrl()" class="btn-pill btn-pill-secondary">Copy Link</button>
+              <button type="button" onclick="downloadAdminQrPng()" class="btn-pill btn-pill-primary">Download QR PNG</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="admin-shared.js"></script>
+  <script>
+    const profileState = loadProfileState();
+
+    // Offline QR Code Generator
+    const QRGenerator = (function () {
+      const EXP = new Array(512);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        EXP[i] = EXP[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const res = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const VERSIONS = [
+        null,
+        { size: 21, totalCodewords: 26, ecPerBlock: 7, blocks: [19], align: [] },
+        { size: 25, totalCodewords: 44, ecPerBlock: 10, blocks: [34], align: [6, 18] },
+        { size: 29, totalCodewords: 70, ecPerBlock: 15, blocks: [55], align: [6, 22] },
+        { size: 33, totalCodewords: 100, ecPerBlock: 20, blocks: [80], align: [6, 26] },
+        { size: 37, totalCodewords: 134, ecPerBlock: 26, blocks: [108], align: [6, 30] },
+        { size: 41, totalCodewords: 172, ecPerBlock: 18, blocks: [68, 68], align: [6, 34] },
+      ];
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        for (let v = 1; v < VERSIONS.length; v++) {
+          const capacity = VERSIONS[v].blocks.reduce((a, b) => a + b, 0) - 2;
+          if (bytes.length <= capacity) {
+            ver = v;
+            break;
+          }
+          if (v === VERSIONS.length - 1) {
+            ver = v;
+            bytes.length = capacity;
+          }
+        }
+
+        const spec = VERSIONS[ver];
+        const dataCapacity = spec.blocks.reduce((a, b) => a + b, 0);
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        bytes.forEach((b) => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCapacity * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          codewords.push(byte);
+        }
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (codewords.length < dataCapacity) {
+          codewords.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (const count of spec.blocks) {
+          const slice = codewords.slice(offset, offset + count);
+          offset += count;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, spec.ecPerBlock));
+        }
+
+        const finalStream = [];
+        const maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const b of dataBlocks) if (i < b.length) finalStream.push(b[i]);
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (const b of ecBlocks) if (i < b.length) finalStream.push(b[i]);
+        }
+
+        const size = spec.size;
+        const modules = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, dark) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = dark ? 1 : 0;
+            isFunction[r][c] = true;
+          }
+        };
+
+        const drawFinder = (row, col) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const inBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setFunc(row + dr, col + dc, inOuter && (inBorder || inCore));
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        if (spec.align.length > 0) {
+          for (const r of spec.align) {
+            for (const c of spec.align) {
+              if (isFunction[r][c]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setFunc(r + dr, c + dc, dark);
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunction[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunction[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            setFunc(8, i, false);
+            setFunc(i, 8, false);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          setFunc(size - 1 - i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        const streamBits = [];
+        for (const b of finalStream) {
+          for (let i = 7; i >= 0; i--) streamBits.push((b >> i) & 1);
+        }
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunction[r][c]) {
+                const bit = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
+                modules[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const fmt = 0x77c4;
+        for (let i = 0; i < 6; i++) setFunc(8, i, (fmt >> i) & 1);
+        setFunc(8, 7, (fmt >> 6) & 1);
+        setFunc(8, 8, (fmt >> 7) & 1);
+        setFunc(7, 8, (fmt >> 8) & 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, (fmt >> i) & 1);
+        for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, (fmt >> i) & 1);
+        for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, (fmt >> i) & 1);
+
+        return modules;
+      }
+
+      function renderToCanvas(canvas, text, pxSize = 220) {
+        const matrix = encode(text);
+        const count = matrix.length;
+        const quiet = 3;
+        const total = count + quiet * 2;
+        const scale = Math.max(1, Math.floor(pxSize / total));
+        const actualSize = total * scale;
+
+        canvas.width = actualSize;
+        canvas.height = actualSize;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, actualSize, actualSize);
+        ctx.fillStyle = '#1D1D1F';
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { renderToCanvas };
+    })();
+
+    function renderAdminQrView() {
+      const portalUrl = formatPublicLink(profileState.portalUrl || defaultProfile.portalUrl);
+      const storeName = profileState.storeName || defaultProfile.storeName;
+      document.getElementById('admin-qr-store-name').textContent = storeName;
+      document.getElementById('admin-qr-portal-url').textContent = portalUrl;
+      const canvas = document.getElementById('admin-qr-canvas');
+      QRGenerator.renderToCanvas(canvas, portalUrl, 200);
+    }
+
+    function copyAdminPortalUrl() {
+      const portalUrl = formatPublicLink(profileState.portalUrl || defaultProfile.portalUrl);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(portalUrl).then(
+          () => showToast('Public link copied'),
+          () => showToast('Could not copy link')
+        );
+      } else {
+        showToast(portalUrl);
+      }
+    }
+
+    function downloadAdminQrPng() {
+      const portalUrl = formatPublicLink(profileState.portalUrl || defaultProfile.portalUrl);
+      const storeName = profileState.storeName || defaultProfile.storeName;
+
+      const qrCanvas = document.createElement('canvas');
+      QRGenerator.renderToCanvas(qrCanvas, portalUrl, 240);
+
+      const exportCanvas = document.createElement('canvas');
+      const width = 640;
+      const height = 740;
+      exportCanvas.width = width;
+      exportCanvas.height = height;
+
+      const ctx = exportCanvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = '#E5E5EA';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(16, 16, width - 32, height - 32);
+
+      ctx.fillStyle = '#0071E3';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PUBLIC PHARMACY QR', width / 2, 72);
+
+      const qrDrawSize = 440;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(qrCanvas, (width - qrDrawSize) / 2, 104, qrDrawSize, qrDrawSize);
+
+      ctx.fillStyle = '#1D1D1F';
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.fillText(storeName, width / 2, 604);
+
+      ctx.fillStyle = '#6E6E73';
+      ctx.font = '500 18px monospace';
+      ctx.fillText(portalUrl, width / 2, 644);
+
+      ctx.font = '500 16px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.fillText('Scan to view Pharmacist, Licence & Medicine Stock', width / 2, 684);
+
+      const link = document.createElement('a');
+      const slug = storeName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      link.download = `${slug}-qr.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+
+      showToast('QR Code PNG downloaded');
+    }
+
+    renderAdminQrView();
+  </script>
+</body>
+
+</html>

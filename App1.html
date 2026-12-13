@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Balaji Medical Store — UP FSDA Public Compliance Portal</title>
+  <!-- Inter & Noto Sans Devanagari Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --apple-bg: #F5F5F7;
+      --apple-surface: #FFFFFF;
+      --apple-ink: #1D1D1F;
+      --apple-secondary: #6E6E73;
+      --apple-tertiary: #86868B;
+      --apple-blue: #0071E3;
+      --apple-hairline: rgba(0, 0, 0, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans Devanagari", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--apple-bg);
+      color: var(--apple-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(0, 113, 227, 0.15);
+      color: var(--apple-blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout */
+    .page-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Top iOS Segmented Control */
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      background-color: rgba(118, 118, 128, 0.12);
+    }
+
+    .segment-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-secondary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segment-btn.active {
+      background-color: var(--apple-surface);
+      color: var(--apple-ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Medicine Stock Page (Minimal Grouped List — Matches Profile) */
+    .stock-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stock-search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .stock-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--apple-tertiary);
+      pointer-events: none;
+      transition: color 0.15s ease;
+    }
+
+    .stock-search-wrap:focus-within .stock-search-icon {
+      color: var(--apple-secondary);
+    }
+
+    .stock-search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background-color: rgba(118, 118, 128, 0.1);
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--apple-ink);
+      outline: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stock-search-input:focus {
+      background-color: var(--apple-surface);
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .stock-updated {
+      grid-column: 1;
+      justify-self: start;
+      margin: 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--apple-tertiary);
+    }
+
+    .stock-updated-val {
+      color: var(--apple-secondary);
+      font-weight: 500;
+    }
+
+    .stock-updated-stale {
+      color: #D97706;
+      font-weight: 500;
+    }
+
+    .stock-empty-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--apple-tertiary);
+    }
+
+    .stock-row {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .stock-row:last-child {
+      border-bottom: none;
+    }
+
+    .stock-row:hover {
+      background-color: rgba(245, 245, 247, 0.55);
+    }
+
+    .stock-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stock-row-brand {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--apple-ink);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-row-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--apple-secondary);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-row-pack {
+      display: inline-block;
+      color: var(--apple-tertiary);
+      opacity: 0.72;
+      font-size: 11px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .stock-row-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .stock-row-mrp {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--apple-ink);
+      line-height: 1.35;
+    }
+
+    .price-rupee {
+      font-family: var(--font-sans);
+      color: var(--apple-tertiary);
+      font-size: 11px;
+      font-weight: 500;
+      margin-right: 1px;
+    }
+
+    .stock-row-status-low {
+      font-size: 11px;
+      font-weight: 500;
+      color: #D97706;
+    }
+
+    .stock-row-status-out {
+      font-size: 11px;
+      font-weight: 500;
+      color: #DC2626;
+    }
+
+    @media (min-width: 640px) {
+      .stock-row {
+        padding: 15px 20px;
+      }
+
+      .stock-row-brand {
+        font-size: 15px;
+      }
+
+      .stock-row-sub {
+        font-size: 13px;
+      }
+
+      .stock-row-pack,
+      .price-rupee {
+        font-size: 11.5px;
+      }
+    }
+
+    .stock-pagination {
+      padding: 4px 6px 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #stock-prev-btn {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    #stock-page-info {
+      grid-column: 2;
+      justify-self: center;
+    }
+
+    #stock-next-btn {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    .page-btn {
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .page-btn:hover {
+      text-decoration: underline;
+    }
+
+    .page-indicator {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-tertiary);
+    }
+
+    /* Apple Grouped List Cards */
+    .grouped-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .list-row {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row-address {
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .row-label {
+      font-size: 13px;
+      color: var(--apple-secondary);
+      flex-shrink: 0;
+    }
+
+    .row-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: right;
+    }
+
+    .row-value-strong {
+      font-weight: 600;
+    }
+
+    .row-value-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .row-address-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 70%;
+    }
+
+    .row-value-address {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .map-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .row-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+      text-align: right;
+    }
+
+    .row-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Pharmacist Profile Header (Apple Contact-style) */
+    .profile-header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background-color: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .profile-avatar img,
+    .profile-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--apple-ink);
+    }
+
+    .profile-role {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--apple-secondary);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 32px;
+      padding: 18px 4px 8px;
+      border-top: 1px solid var(--apple-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .footer-page-link {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--apple-tertiary);
+      text-decoration: none;
+      outline: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-page-link:hover {
+      color: var(--apple-ink);
+    }
+
+    /* Settings Slide-Over Sheet */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      max-width: 448px;
+      background-color: var(--apple-bg);
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--apple-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .drawer-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-back-btn:hover {
+      opacity: 0.75;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--apple-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-close-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 9999px;
+      background-color: rgba(229, 229, 234, 0.7);
+      color: var(--apple-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background-color: #E5E5EA;
+      color: var(--apple-ink);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .settings-menu {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .settings-menu-item {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--apple-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .settings-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .settings-menu-item:hover {
+      background-color: rgba(245, 245, 247, 0.7);
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      color: var(--apple-tertiary);
+    }
+
+    .icon-back {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 29, 31, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #34C759;
+    }
+
+    /* Dedicated A4 Counter QR Standee Print Styles */
+    .print-card {
+      width: 100%;
+      max-width: 640px;
+      border: 2px solid #111827;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .print-badge {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: #0F766E;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+    }
+
+    .print-store-name {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .print-store-address {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #6B7280;
+    }
+
+    .print-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .print-qr-frame {
+      padding: 16px;
+      border: 2px solid #111827;
+      border-radius: 16px;
+      background: #FFFFFF;
+    }
+
+    .print-qr-img {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+
+    .print-url {
+      margin: 12px 0 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .print-banner {
+      background: #FAFAFA;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .print-banner-en {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .print-banner-hi {
+      margin: 4px 0 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+      border-top: 1px solid #E5E7EB;
+      padding-top: 20px;
+      font-size: 12px;
+    }
+
+    .print-grid-label {
+      margin: 0;
+      color: #6B7280;
+      font-weight: 500;
+    }
+
+    .print-grid-val {
+      margin: 4px 0 0;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .print-grid-mono {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .print-grid-reg {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 40px 24px 24px;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #a4-print-sheet,
+      #a4-print-sheet * {
+        visibility: visible;
+      }
+
+      #a4-print-sheet {
+        display: flex !important;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #FFFFFF !important;
+        padding: 32px;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================================
+       MAIN CENTERED CONTAINER (max-width: 780px)
+  ====================================================================== -->
+  <div class="page-shell">
+
+    <main>
+      <!-- TOP SEGMENTED TOGGLE (Left: Profile | Right: Medicine Stock) -->
+      <div class="segmented-wrap">
+        <div class="segmented-control" role="tablist" aria-label="Page View">
+          <button id="nav-btn-profile" type="button" role="tab" aria-selected="true"
+            onclick="switchMainPage('profile')" class="segment-btn active">Profile</button>
+          <button id="nav-btn-stock" type="button" role="tab" aria-selected="false"
+            onclick="switchMainPage('stock')" class="segment-btn">Medicine Stock</button>
+        </div>
+      </div>
+
+      <!-- PAGE 1: PROFILE -->
+      <div id="view-profile" class="card-stack">
+
+      <!-- 1. PHARMACIST GROUPED LIST (Apple Profile Card with Photo) -->
+      <section class="grouped-card">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <img id="display-pharmacist-img" alt="Appointed Registered Pharmacist" class="hidden" />
+            <svg id="display-pharmacist-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Portrait of Pharmacist Amit Verma">
+              <rect width="160" height="160" fill="#F5F5F7" />
+              <path d="M66 86 L66 110 L94 110 L94 86 Z" fill="#C6865C" />
+              <path d="M46 114 L80 150 L114 114 L96 104 L64 104 Z" fill="#1D4ED8" />
+              <path d="M24 160 C26 126 44 110 64 104 L80 142 L96 104 C116 110 134 126 136 160 Z" fill="#FFFFFF"
+                stroke="#E5E5EA" stroke-width="2" />
+              <path d="M64 104 L55 128 L68 134 L80 142 Z" fill="#FAFAFC" stroke="#E5E5EA" stroke-width="1.5" />
+              <path d="M96 104 L105 128 L92 134 L80 142 Z" fill="#FAFAFC" stroke="#E5E5EA" stroke-width="1.5" />
+              <ellipse cx="51" cy="66" rx="5" ry="8" fill="#C6865C" />
+              <ellipse cx="109" cy="66" rx="5" ry="8" fill="#C6865C" />
+              <path d="M53 58 C53 38 107 38 107 58 C107 84 95 96 80 96 C65 96 53 84 53 58 Z" fill="#D4956A" />
+              <path d="M51 60 C50 34 67 26 82 27 C99 28 110 38 109 60 C107 48 100 42 91 41 C78 40 63 43 53 60 Z"
+                fill="#1D1D1F" />
+              <path d="M61 57 Q68 54 74 57" stroke="#1D1D1F" stroke-width="2" fill="none" stroke-linecap="round" />
+              <path d="M86 57 Q92 54 99 57" stroke="#1D1D1F" stroke-width="2" fill="none" stroke-linecap="round" />
+              <circle cx="67.5" cy="63.5" r="2.3" fill="#1D1D1F" />
+              <circle cx="92.5" cy="63.5" r="2.3" fill="#1D1D1F" />
+              <rect x="58" y="58" width="18" height="11" rx="3" fill="none" stroke="#3A3A3C" stroke-width="1.5" />
+              <rect x="84" y="58" width="18" height="11" rx="3" fill="none" stroke="#3A3A3C" stroke-width="1.5" />
+              <line x1="76" y1="63" x2="84" y2="63" stroke="#3A3A3C" stroke-width="1.5" />
+              <path d="M80 65 L78.5 75 L83 76" stroke="#9F623C" stroke-width="1.6" fill="none" stroke-linecap="round" />
+              <path d="M72 83 Q80 88 88 83" stroke="#7C2D12" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="profile-meta">
+            <h2 id="display-pharmacist-name" class="profile-name">Amit Verma</h2>
+            <p class="profile-role">Registered Pharmacist</p>
+          </div>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">Qualification</span>
+          <span id="display-pharmacist-qual" class="row-value">D.Pharm</span>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">UPSPC Reg.</span>
+          <span id="display-pharmacist-reg" class="row-value row-value-mono">UPSPC-84921</span>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">Phone</span>
+          <a id="display-phone" href="tel:+919839042111" class="row-link">+91 98390 42111</a>
+        </div>
+      </section>
+
+      <!-- 2. STORE & LICENCE GROUPED LIST -->
+      <section class="grouped-card">
+        <div class="list-row">
+          <span class="row-label">Shop Name</span>
+          <span id="display-store-name" class="row-value row-value-strong">Shree Balaji Medical Store</span>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">Valid Till</span>
+          <span id="display-valid-till" class="row-value">31 Dec 2029</span>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">Form 20</span>
+          <span id="display-form20" class="row-value row-value-mono">UP-LKO-20-2024-008412</span>
+        </div>
+
+        <div class="list-row">
+          <span class="row-label">Form 21</span>
+          <span id="display-form21" class="row-value row-value-mono">UP-LKO-21-2024-008413</span>
+        </div>
+
+        <div class="list-row list-row-address">
+          <span class="row-label">Address</span>
+          <div class="row-address-wrap">
+            <a id="display-address-map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Shree%20Balaji%20Medical%20Store%2C%20Near%20Aminabad%20Market%2C%20Lucknow%2C%20Uttar%20Pradesh%20226018"
+              target="_blank" rel="noopener noreferrer" class="map-link">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+            <span id="display-address" class="row-value-address">
+              Near Aminabad Market, Lucknow, Uttar Pradesh – 226018
+            </span>
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- PAGE 2: MEDICINE STOCK -->
+      <div id="view-stock" class="stock-stack hidden">
+        <div class="stock-search-wrap">
+          <svg class="stock-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="stock-search-input" type="text" oninput="handleStockSearch()"
+            aria-label="Search medicine or salt" class="stock-search-input" />
+        </div>
+
+        <section id="stock-list-container" class="grouped-card">
+          <!-- Populated by JavaScript -->
+        </section>
+
+        <div id="stock-empty-msg" class="stock-empty-card hidden">
+          No matching medicines found.
+        </div>
+
+        <div id="stock-pagination" class="stock-pagination">
+          <p id="display-last-updated-wrap" class="stock-updated">
+            <span id="display-last-updated" class="stock-updated-val">8 Dec Updated</span>
+          </p>
+          <button id="stock-prev-btn" type="button" onclick="changeStockPage(-1)" class="page-btn hidden">&lsaquo; Previous</button>
+          <span id="stock-page-info" class="page-indicator hidden">Page 1 of 2</span>
+          <button id="stock-next-btn" type="button" onclick="changeStockPage(1)" class="page-btn">Next &rsaquo;</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Pinned at Bottom) -->
+    <footer class="page-footer">
+      <a href="contact.html" class="footer-page-link">Contact</a>
+      <a href="admin.html" class="footer-page-link">Admin</a>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       SETTINGS SLIDE-OVER SHEET (Page Links Only -> Empty Sub-Pages)
+  ====================================================================== -->
+  <div id="settings-backdrop" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+
+      <!-- Drawer Header -->
+      <div class="drawer-header">
+        <div class="drawer-header-left">
+          <button id="settings-back-btn" type="button" onclick="showSettingsMenu()" class="drawer-back-btn hidden">
+            <svg class="icon-back" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+          <h2 id="settings-header-title" class="drawer-title">Settings</h2>
+        </div>
+
+        <button type="button" onclick="closeSettingsDrawer()" class="drawer-close-btn" aria-label="Close Settings">
+          <svg class="icon-back" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="drawer-body">
+
+        <!-- PAGE LINKS LIST -->
+        <div id="settings-menu" class="settings-menu">
+          <a href="admin.html" class="settings-menu-item" style="text-decoration: none;">
+            <span>Admin</span>
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <button type="button" onclick="openSettingsPage('qr', 'QR Download & Public Link')" class="settings-menu-item">
+            <span>QR Download &amp; Public Link</span>
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- PAGE 1: ADMIN (Empty) -->
+        <div id="settings-page-admin" class="hidden"></div>
+
+        <!-- PAGE 2: QR DOWNLOAD & PUBLIC LINK (Empty) -->
+        <div id="settings-page-qr" class="hidden"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DEDICATED A4 COUNTER QR STANDEE PRINT SHEET (Visible only when printing)
+  ====================================================================== -->
+  <div id="a4-print-sheet" class="hidden">
+    <div class="print-card">
+      <div class="print-badge">
+        UP FSDA PUBLIC PHARMACY DISCLOSURE · ORDER NO. FSDA/OC/2026-27/3208
+      </div>
+
+      <div>
+        <h1 id="print-store-name" class="print-store-name">
+          Shree Balaji Medical Store
+        </h1>
+        <p id="print-store-address" class="print-store-address">
+          Shop No. 14, Ground Floor, Aminabad Main Market, Lucknow, Uttar Pradesh – 226018
+        </p>
+      </div>
+
+      <!-- Large Scannable QR Code -->
+      <div class="print-qr-wrap">
+        <div class="print-qr-frame">
+          <img id="print-qr-img" alt="Counter QR Code" class="print-qr-img" />
+        </div>
+        <p id="print-portal-url" class="print-url">
+          medstore.in/@shreebalajimedical
+        </p>
+      </div>
+
+      <!-- Bilingual English + Hindi Scan Instruction -->
+      <div class="print-banner">
+        <p class="print-banner-en">
+          Scan to verify Drug Licence, Pharmacist &amp; Weekly Stock
+        </p>
+        <p class="print-banner-hi">
+          दवा स्टॉक और लाइसेंस देखने के लिए स्कैन करें
+        </p>
+      </div>
+
+      <!-- Statutory Licence & Pharmacist Credentials -->
+      <div class="print-grid">
+        <div>
+          <p class="print-grid-label">Retail Drug Licence Numbers</p>
+          <p id="print-form20" class="print-grid-mono" style="margin-top: 4px;">Form 20: UP-LKO-20-2024-008412</p>
+          <p id="print-form21" class="print-grid-mono">Form 21: UP-LKO-21-2024-008413</p>
+        </div>
+        <div>
+          <p class="print-grid-label">Appointed Registered Pharmacist</p>
+          <p id="print-pharmacist-name" class="print-grid-val">Amit Verma (D.Pharm)</p>
+          <p id="print-pharmacist-reg" class="print-grid-reg">UPSPC Reg. No.: UPSPC-84921</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Non-blocking feedback)
+  ====================================================================== -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <span id="toast-text">Saved</span>
+  </div>
+
+  <!-- =====================================================================
+       SELF-CONTAINED QR CODE GENERATOR & APPLICATION LOGIC
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. PURE JAVASCRIPT QR CODE ENCODER (ISO/IEC 18004 Byte Mode, Version 1–6)
+    //    Guarantees sharp, real scannable QR rendering completely offline.
+    // =========================================================================
+    const QRGenerator = (function () {
+      const EXP = new Array(512);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        EXP[i] = EXP[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const res = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Version specs for Error Correction Level L (Versions 1..6)
+      const VERSIONS = [
+        null,
+        { size: 21, totalCodewords: 26, ecPerBlock: 7, blocks: [19], align: [] },
+        { size: 25, totalCodewords: 44, ecPerBlock: 10, blocks: [34], align: [6, 18] },
+        { size: 29, totalCodewords: 70, ecPerBlock: 15, blocks: [55], align: [6, 22] },
+        { size: 33, totalCodewords: 100, ecPerBlock: 20, blocks: [80], align: [6, 26] },
+        { size: 37, totalCodewords: 134, ecPerBlock: 26, blocks: [108], align: [6, 30] },
+        { size: 41, totalCodewords: 172, ecPerBlock: 18, blocks: [68, 68], align: [6, 34] },
+      ];
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        for (let v = 1; v < VERSIONS.length; v++) {
+          const capacity = VERSIONS[v].blocks.reduce((a, b) => a + b, 0) - 2;
+          if (bytes.length <= capacity) {
+            ver = v;
+            break;
+          }
+          if (v === VERSIONS.length - 1) {
+            ver = v;
+            bytes.length = capacity;
+          }
+        }
+
+        const spec = VERSIONS[ver];
+        const dataCapacity = spec.blocks.reduce((a, b) => a + b, 0);
+
+        // Bit buffer: Byte mode (0100) + 8-bit length + bytes + terminator
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        bytes.forEach((b) => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCapacity * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          codewords.push(byte);
+        }
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (codewords.length < dataCapacity) {
+          codewords.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        // Split into blocks & compute RS error correction
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (const count of spec.blocks) {
+          const slice = codewords.slice(offset, offset + count);
+          offset += count;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, spec.ecPerBlock));
+        }
+
+        const finalStream = [];
+        const maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const b of dataBlocks) if (i < b.length) finalStream.push(b[i]);
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (const b of ecBlocks) if (i < b.length) finalStream.push(b[i]);
+        }
+
+        // Build module matrix
+        const size = spec.size;
+        const modules = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, dark) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = dark ? 1 : 0;
+            isFunction[r][c] = true;
+          }
+        };
+
+        // Finder patterns + separators
+        const drawFinder = (row, col) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const inBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setFunc(row + dr, col + dc, inOuter && (inBorder || inCore));
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Alignment patterns
+        if (spec.align.length > 0) {
+          for (const r of spec.align) {
+            for (const c of spec.align) {
+              if (isFunction[r][c]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setFunc(r + dr, c + dc, dark);
+                }
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunction[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunction[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        // Reserve format info + dark module
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            setFunc(8, i, false);
+            setFunc(i, 8, false);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          setFunc(size - 1 - i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        // Place data bits in zigzag
+        const streamBits = [];
+        for (const b of finalStream) {
+          for (let i = 7; i >= 0; i--) streamBits.push((b >> i) & 1);
+        }
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunction[r][c]) {
+                const bit = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
+                // Mask pattern 0: (r + c) % 2 === 0
+                modules[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        // Write format info for EC Level L (01) + Mask 0 (000) -> 15-bit BCH: 0x77c4
+        const fmt = 0x77c4;
+        for (let i = 0; i < 6; i++) setFunc(8, i, (fmt >> i) & 1);
+        setFunc(8, 7, (fmt >> 6) & 1);
+        setFunc(8, 8, (fmt >> 7) & 1);
+        setFunc(7, 8, (fmt >> 8) & 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, (fmt >> i) & 1);
+        for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, (fmt >> i) & 1);
+        for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, (fmt >> i) & 1);
+
+        return modules;
+      }
+
+      function renderToCanvas(canvas, text, pxSize = 220) {
+        const matrix = encode(text);
+        const count = matrix.length;
+        const quiet = 3;
+        const total = count + quiet * 2;
+        const scale = Math.floor(pxSize / total);
+        const actualSize = total * scale;
+
+        canvas.width = actualSize;
+        canvas.height = actualSize;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, actualSize, actualSize);
+        ctx.fillStyle = '#111827';
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { renderToCanvas };
+    })();
+
+    // =========================================================================
+    // 2. STORE STATE & INITIAL RETAIL INVENTORY (12 Common Indian Medicines)
+    // =========================================================================
+    const STORAGE_KEY_PROFILE = 'calibro_admin_profile_v1';
+
+    const defaultStoreState = {
+      storeName: 'Shree Balaji Medical Store',
+      holderName: 'Rajesh Kumar Sharma',
+      form20: 'UP-LKO-20-2024-008412',
+      form21: 'UP-LKO-21-2024-008413',
+      validTill: '31 Dec 2029',
+      address: 'Near Aminabad Market, Lucknow, Uttar Pradesh – 226018',
+      mapUrl: '',
+      portalUrl: 'medstore.in/@shreebalajimedical',
+      phone: '+91 98390 42110',
+      pharmacistPhone: '+91 98390 42111',
+      whatsapp: '+91 98390 42110',
+      instagram: '@shreebalajimedical',
+      totalViews: '1,248',
+      pharmacistName: 'Amit Verma',
+      pharmacistQual: 'D.Pharm',
+      pharmacistReg: 'UPSPC-84921',
+      pharmacistPhotoDataUrl: null,
+      lastUpdated: '2026-12-08',
+    };
+
+    function formatPublicLink(value) {
+      const userId = String(value ?? '')
+        .trim()
+        .replace(/^https?:\/\/(www\.)?(medstore|medical)\.in\/(p\/|@)?/i, '')
+        .replace(/^(medstore|medical)\.in\/(p\/|@)?/i, '')
+        .replace(/^@+/, '')
+        .replace(/\s+/g, '') || 'shreebalajimedical';
+      return `medstore.in/@${userId}`;
+    }
+
+    function loadStoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROFILE);
+        if (!raw) return { ...defaultStoreState };
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaultStoreState, ...parsed };
+        if (!parsed.pharmacistPhone && parsed.phoneSecondary) {
+          merged.pharmacistPhone = parsed.phoneSecondary;
+        }
+        merged.portalUrl = formatPublicLink(merged.portalUrl);
+        return merged;
+      } catch {
+        return { ...defaultStoreState };
+      }
+    }
+
+    const storeState = loadStoreState();
+
+    const STORAGE_KEY_STOCK = 'calibro_admin_stock_v1';
+
+    const defaultStockList = [
+      { brand: 'Dolo 650mg', salt: 'Paracetamol IP 650 mg', pack: '15 Tablets in Strip', mrp: '₹33', status: 'In Stock' },
+      { brand: 'Pan-D', salt: 'Pantoprazole 40 mg + Domperidone 30 mg', pack: '15 Capsules in Strip', mrp: '₹210', status: 'In Stock' },
+      { brand: 'Augmentin 625 Duo', salt: 'Amoxicillin 500 mg + Clavulanic Acid 125 mg', pack: '10 Tablets in Strip', mrp: '₹223', status: 'In Stock' },
+      { brand: 'Telma 40', salt: 'Telmisartan IP 40 mg', pack: '30 Tablets in Strip', mrp: '₹360', status: 'In Stock' },
+      { brand: 'Glycomet-GP 2', salt: 'Glimepiride 2 mg + Metformin 500 mg', pack: '15 Tablets in Strip', mrp: '₹198', status: 'In Stock' },
+      { brand: 'Allegra 120mg', salt: 'Fexofenadine Hydrochloride 120 mg', pack: '10 Tablets in Strip', mrp: '₹228', status: 'In Stock' },
+      { brand: 'Azithral 500', salt: 'Azithromycin IP 500 mg', pack: '5 Tablets in Strip', mrp: '₹119.50', status: 'Low Stock' },
+      { brand: 'Shelcal 500', salt: 'Elemental Calcium 500 mg + Vitamin D3', pack: '15 Tablets in Strip', mrp: '₹145', status: 'In Stock' },
+      { brand: 'Ecosprin 75', salt: 'Aspirin Gastro-Resistant IP 75 mg', pack: '14 Tablets in Strip', mrp: '₹5.50', status: 'In Stock' },
+      { brand: 'Ascoril LS Syrup', salt: 'Levosalbutamol + Ambroxol + Guaiphenesin', pack: '100 ml Bottle', mrp: '₹128', status: 'In Stock' },
+      { brand: 'Montair LC', salt: 'Montelukast 10 mg + Levocetirizine 5 mg', pack: '15 Tablets in Strip', mrp: '₹330', status: 'Low Stock' },
+      { brand: 'Volini Gel', salt: 'Diclofenac Diethylamine + Methyl Salicylate', pack: '30 g Tube', mrp: '₹135', status: 'In Stock' },
+      { brand: 'Crocin Advance', salt: 'Paracetamol IP 500 mg', pack: '15 Tablets in Strip', mrp: '₹20', status: 'In Stock' },
+      { brand: 'Becosules', salt: 'Vitamin B-Complex + Vitamin C', pack: '20 Capsules in Strip', mrp: '₹54', status: 'In Stock' },
+      { brand: 'Atorva 10', salt: 'Atorvastatin IP 10 mg', pack: '15 Tablets in Strip', mrp: '₹92', status: 'Low Stock' },
+    ];
+
+    function loadStockList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STOCK);
+        return raw ? JSON.parse(raw) : [...defaultStockList];
+      } catch {
+        return [...defaultStockList];
+      }
+    }
+
+    const stockList = loadStockList();
+
+    // =========================================================================
+    // 3. RENDER PUBLIC PAGE & QR CODE
+    // =========================================================================
+    function syncUI() {
+      document.getElementById('display-store-name').textContent = storeState.storeName;
+      document.getElementById('display-form20').textContent = storeState.form20;
+      document.getElementById('display-form21').textContent = storeState.form21;
+      document.getElementById('display-valid-till').textContent = storeState.validTill;
+      document.getElementById('display-address').textContent = storeState.address;
+
+      const mapLinkEl = document.getElementById('display-address-map-link');
+      if (mapLinkEl) {
+        const mapQuery = encodeURIComponent(`${storeState.storeName}, ${storeState.address}`);
+        mapLinkEl.href = storeState.mapUrl || `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+      }
+
+      document.getElementById('display-pharmacist-name').textContent = storeState.pharmacistName;
+      document.getElementById('display-pharmacist-qual').textContent = storeState.pharmacistQual;
+      document.getElementById('display-pharmacist-reg').textContent = storeState.pharmacistReg;
+
+      const pharmacistImg = document.getElementById('display-pharmacist-img');
+      const pharmacistSvg = document.getElementById('display-pharmacist-svg');
+      if (pharmacistImg && pharmacistSvg) {
+        if (storeState.pharmacistPhotoDataUrl) {
+          pharmacistImg.src = storeState.pharmacistPhotoDataUrl;
+          pharmacistImg.classList.remove('hidden');
+          pharmacistSvg.classList.add('hidden');
+        } else {
+          pharmacistImg.removeAttribute('src');
+          pharmacistImg.classList.add('hidden');
+          pharmacistSvg.classList.remove('hidden');
+        }
+      }
+
+      const displayPhone = storeState.pharmacistPhone || storeState.phone;
+      const phoneEl = document.getElementById('display-phone');
+      phoneEl.textContent = displayPhone;
+      phoneEl.href = `tel:${displayPhone.replace(/\s+/g, '')}`;
+
+      // Sync A4 Print Sheet fields
+      document.getElementById('print-store-name').textContent = storeState.storeName;
+      document.getElementById('print-store-address').textContent = storeState.address;
+      document.getElementById('print-portal-url').textContent = storeState.portalUrl;
+      document.getElementById('print-form20').textContent = `Form 20: ${storeState.form20}`;
+      document.getElementById('print-form21').textContent = `Form 21: ${storeState.form21}`;
+      document.getElementById('print-pharmacist-name').textContent = `${storeState.pharmacistName} (${storeState.pharmacistQual})`;
+      document.getElementById('print-pharmacist-reg').textContent = `UPSPC Reg. No.: ${storeState.pharmacistReg}`;
+
+      // Render QR image for A4 Print Sheet
+      const printQrCanvas = document.createElement('canvas');
+      QRGenerator.renderToCanvas(printQrCanvas, storeState.portalUrl, 240);
+      document.getElementById('print-qr-img').src = printQrCanvas.toDataURL('image/png');
+
+      updateLastUpdatedDisplay();
+      renderStockPage();
+    }
+
+    function switchMainPage(page) {
+      const isProfile = page === 'profile';
+      const profileBtn = document.getElementById('nav-btn-profile');
+      const stockBtn = document.getElementById('nav-btn-stock');
+
+      profileBtn.classList.toggle('active', isProfile);
+      profileBtn.setAttribute('aria-selected', String(isProfile));
+      stockBtn.classList.toggle('active', !isProfile);
+      stockBtn.setAttribute('aria-selected', String(!isProfile));
+
+      document.getElementById('view-profile').classList.toggle('hidden', !isProfile);
+      document.getElementById('view-stock').classList.toggle('hidden', isProfile);
+    }
+
+    function parseLocalDate(dateStr) {
+      const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+      const parsed = new Date(dateStr);
+      return Number.isNaN(parsed.getTime())
+        ? null
+        : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    function updateLastUpdatedDisplay() {
+      const wrap = document.getElementById('display-last-updated-wrap');
+      const updatedDate = parseLocalDate(storeState.lastUpdated);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!updatedDate) {
+        wrap.classList.add('stock-updated-stale');
+        wrap.innerHTML = `<span id="display-last-updated">Medicine stock is not up to date</span>`;
+        return;
+      }
+
+      const diffDays = Math.max(0, Math.floor((today - updatedDate) / 86400000));
+
+      if (diffDays > 7) {
+        wrap.classList.add('stock-updated-stale');
+        wrap.innerHTML = `<span id="display-last-updated">Medicine stock is not up to date</span>`;
+        return;
+      }
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const formattedDate = `${updatedDate.getDate()} ${MONTHS_SHORT[updatedDate.getMonth()]}`;
+      const label = `${formattedDate} Updated`;
+
+      wrap.classList.remove('stock-updated-stale');
+      wrap.innerHTML = `<span id="display-last-updated" class="stock-updated-val">${label}</span>`;
+    }
+
+    const STOCK_PAGE_SIZE = 10;
+    let currentStockPage = 1;
+
+    function handleStockSearch() {
+      currentStockPage = 1;
+      renderStockPage();
+    }
+
+    function changeStockPage(delta) {
+      currentStockPage += delta;
+      renderStockPage();
+    }
+
+    function renderStockPage() {
+      const input = document.getElementById('stock-search-input');
+      const query = input ? input.value.trim().toLowerCase() : '';
+      const container = document.getElementById('stock-list-container');
+      const emptyMsg = document.getElementById('stock-empty-msg');
+      const pagination = document.getElementById('stock-pagination');
+      const lastUpdatedWrap = document.getElementById('display-last-updated-wrap');
+      const prevBtn = document.getElementById('stock-prev-btn');
+      const nextBtn = document.getElementById('stock-next-btn');
+      const pageInfo = document.getElementById('stock-page-info');
+
+      const statusRank = { 'In Stock': 0, 'Low Stock': 1, 'Out of Stock': 2 };
+      const filtered = stockList
+        .filter((m) => m.brand.toLowerCase().includes(query) || m.salt.toLowerCase().includes(query))
+        .sort((a, b) => (statusRank[a.status] ?? 99) - (statusRank[b.status] ?? 99));
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyMsg.classList.remove('hidden');
+        pagination.classList.add('hidden');
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / STOCK_PAGE_SIZE);
+      if (currentStockPage < 1) currentStockPage = 1;
+      if (currentStockPage > totalPages) currentStockPage = totalPages;
+
+      const startIdx = (currentStockPage - 1) * STOCK_PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + STOCK_PAGE_SIZE);
+
+      container.classList.remove('hidden');
+      emptyMsg.classList.add('hidden');
+      pagination.classList.remove('hidden');
+
+      const isFirstPage = currentStockPage <= 1;
+      const isLastPage = currentStockPage >= totalPages;
+
+      if (lastUpdatedWrap) {
+        lastUpdatedWrap.classList.toggle('hidden', !isFirstPage);
+      }
+      pageInfo.textContent = `Page ${currentStockPage} of ${totalPages}`;
+      pageInfo.classList.toggle('hidden', isFirstPage);
+      prevBtn.classList.toggle('hidden', isFirstPage);
+      nextBtn.classList.toggle('hidden', isLastPage);
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      container.innerHTML = pageItems
+        .map((med) => {
+          const statusNote =
+            med.status === 'Low Stock'
+              ? '<span class="stock-row-status-low">Low stock</span>'
+              : med.status === 'Out of Stock'
+                ? '<span class="stock-row-status-out">Out of stock</span>'
+                : '';
+          const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
+          const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
+          return `
+          <div class="stock-row">
+            <div class="stock-row-main">
+              <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
+              <p class="stock-row-sub">${escapeHtml(med.salt)} <span class="stock-row-pack">${escapeHtml(String(med.pack || '').replace(/\s*\/\s*strip\b/gi, ' in Strip'))}</span></p>
+            </div>
+            <div class="stock-row-meta">
+              <span class="stock-row-mrp">${priceHtml}</span>
+              ${statusNote}
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    // Download High-Resolution QR Code PNG
+    function downloadQrPng() {
+      const qrCanvas = document.createElement('canvas');
+      QRGenerator.renderToCanvas(qrCanvas, storeState.portalUrl, 240);
+
+      const exportCanvas = document.createElement('canvas');
+      const width = 640;
+      const height = 740;
+      exportCanvas.width = width;
+      exportCanvas.height = height;
+
+      const ctx = exportCanvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = '#E5E5EA';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(16, 16, width - 32, height - 32);
+
+      ctx.fillStyle = '#0071E3';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PUBLIC PHARMACY QR', width / 2, 72);
+
+      const qrDrawSize = 440;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(qrCanvas, (width - qrDrawSize) / 2, 104, qrDrawSize, qrDrawSize);
+
+      ctx.fillStyle = '#1D1D1F';
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.fillText(storeState.storeName, width / 2, 604);
+
+      ctx.fillStyle = '#6E6E73';
+      ctx.font = '500 18px monospace';
+      ctx.fillText(storeState.portalUrl, width / 2, 644);
+
+      ctx.font = '500 16px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.fillText('Scan to view Pharmacist, Licence & Medicine Stock', width / 2, 684);
+
+      const link = document.createElement('a');
+      const slug = storeState.storeName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      link.download = `${slug}-qr.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+
+      showToast('QR Code PNG downloaded');
+    }
+
+    // Settings Drawer & Page Navigation
+    function openSettingsDrawer() {
+      showSettingsMenu();
+      document.getElementById('settings-backdrop').classList.remove('hidden');
+    }
+
+    function closeSettingsDrawer() {
+      document.getElementById('settings-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('settings-backdrop').addEventListener('click', function (e) {
+      if (e.target === this) closeSettingsDrawer();
+    });
+
+    function showSettingsMenu() {
+      document.getElementById('settings-header-title').textContent = 'Settings';
+      document.getElementById('settings-back-btn').classList.add('hidden');
+      document.getElementById('settings-menu').classList.remove('hidden');
+      document.getElementById('settings-page-admin').classList.add('hidden');
+      document.getElementById('settings-page-qr').classList.add('hidden');
+    }
+
+    function openSettingsPage(pageKey, title) {
+      document.getElementById('settings-header-title').textContent = title;
+      document.getElementById('settings-back-btn').classList.remove('hidden');
+      document.getElementById('settings-menu').classList.add('hidden');
+      document.getElementById('settings-page-admin').classList.toggle('hidden', pageKey !== 'admin');
+      document.getElementById('settings-page-qr').classList.toggle('hidden', pageKey !== 'qr');
+    }
+
+    // Copy Public Link (execCommand fallback)
+    function copyStoreLink() {
+      const temp = document.createElement('input');
+      temp.value = storeState.portalUrl;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Public link copied');
+      } catch (err) {
+        showToast(storeState.portalUrl);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Initial Render
+    syncUI();
+  </script>
+</body>
+
+</html>
