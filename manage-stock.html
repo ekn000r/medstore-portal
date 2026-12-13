@@ -165,6 +165,12 @@
       opacity: 1;
     }
 
+    .filter-dropdown-divider {
+      height: 1px;
+      margin: 3px 6px;
+      background-color: var(--apple-hairline);
+    }
+
     .new-medicine-btn {
       display: inline-flex;
       align-items: center;
@@ -500,6 +506,49 @@
       color: var(--apple-tertiary);
     }
 
+    /* Additional Info Grouped Card */
+    .info-list-row {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .info-list-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-row-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-secondary);
+    }
+
+    .info-row-value {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-ink);
+      text-align: right;
+    }
+
+    .info-row-value.is-amber {
+      color: #B45309;
+    }
+
+    .info-row-value.is-stale {
+      color: #D97706;
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .info-list-row {
+        padding: 16px 20px;
+      }
+    }
+
     .in-stock-section {
       display: flex;
       flex-direction: column;
@@ -708,6 +757,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </button>
+              <div class="filter-dropdown-divider" role="separator"></div>
+              <button type="button" role="option" data-filter="info" aria-selected="false"
+                class="filter-dropdown-option" onclick="selectStockFilter('info')">
+                <span>Additional Info</span>
+                <svg class="filter-option-check" fill="none" stroke="currentColor" stroke-width="2.2"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -785,6 +843,7 @@
       all: 'All Stock',
       low: 'Low Stock',
       deleted: 'Recently Deleted',
+      info: 'Additional Info',
     };
     let profileState = loadProfileState();
     let stockState = loadStockState();
@@ -803,28 +862,35 @@
         : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
     }
 
-    function updateAdminLastUpdatedDisplay() {
-      const el = document.getElementById('admin-stock-updated');
-      if (!el) return;
+    function getLastUpdatedInfo() {
       const updatedDate = parseLocalDate(profileState.lastUpdated);
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       if (!updatedDate) {
-        el.textContent = 'Medicine stock is not up to date';
-        el.classList.add('is-stale');
-        return;
+        return { label: 'Medicine stock is not up to date', fullLabel: 'Medicine stock is not up to date', isStale: true };
       }
 
       const diffDays = Math.max(0, Math.floor((today - updatedDate) / 86400000));
       if (diffDays > 7) {
-        el.textContent = 'Medicine stock is not up to date';
-        el.classList.add('is-stale');
-        return;
+        return { label: 'Medicine stock is not up to date', fullLabel: 'Medicine stock is not up to date', isStale: true };
       }
 
       const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      el.textContent = `${updatedDate.getDate()} ${MONTHS_SHORT[updatedDate.getMonth()]} Updated`;
-      el.classList.remove('is-stale');
+      const day = updatedDate.getDate();
+      const mon = MONTHS_SHORT[updatedDate.getMonth()];
+      return {
+        label: `${day} ${mon} Updated`,
+        fullLabel: `${day} ${mon} ${updatedDate.getFullYear()}`,
+        isStale: false,
+      };
+    }
+
+    function updateAdminLastUpdatedDisplay() {
+      const el = document.getElementById('admin-stock-updated');
+      if (!el) return;
+      const { label, isStale } = getLastUpdatedInfo();
+      el.textContent = label;
+      el.classList.toggle('is-stale', isStale);
     }
 
     function saveStockAndSync() {
@@ -849,7 +915,7 @@
     }
 
     function selectStockFilter(filter) {
-      const nextFilter = filter === 'low' || filter === 'deleted' ? filter : 'all';
+      const nextFilter = filter === 'low' || filter === 'deleted' || filter === 'info' ? filter : 'all';
       currentStockFilter = nextFilter;
       editingStockIndex = null;
       expandedDeletedIndex = null;
@@ -1085,10 +1151,39 @@
         `;
     }
 
+    function renderAdditionalInfoCard() {
+      const totalCount = stockState.length;
+      const lowCount = stockState.filter((m) => m.status === 'Low Stock').length;
+      const { fullLabel, isStale } = getLastUpdatedInfo();
+
+      return `
+        <section class="grouped-card" aria-label="Additional Stock Info">
+          <div class="info-list-row">
+            <span class="info-row-label">Total Stock</span>
+            <span class="info-row-value">${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}</span>
+          </div>
+          <div class="info-list-row">
+            <span class="info-row-label">Total Low Stock</span>
+            <span class="info-row-value${lowCount > 0 ? ' is-amber' : ''}">${lowCount} ${lowCount === 1 ? 'medicine' : 'medicines'}</span>
+          </div>
+          <div class="info-list-row">
+            <span class="info-row-label">Last Updated</span>
+            <span class="info-row-value${isStale ? ' is-stale' : ''}">${escapeHtml(fullLabel)}</span>
+          </div>
+        </section>
+      `;
+    }
+
     function renderAdminStockList() {
       const container = document.getElementById('admin-stock-list');
       const paginationEl = document.getElementById('admin-stock-pagination');
       const totalEl = document.getElementById('admin-stock-total');
+
+      if (currentStockFilter === 'info') {
+        container.innerHTML = renderAdditionalInfoCard();
+        if (paginationEl) paginationEl.classList.add('hidden');
+        return;
+      }
 
       const isDeletedView = currentStockFilter === 'deleted';
 
