@@ -52,146 +52,51 @@
       padding-left: 26px;
     }
 
-    /* Stock Filter Dropdown & New Medicine Toolbar */
-    .stock-filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .filter-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .filter-dropdown-trigger {
-      min-width: 148px;
-      padding: 8px 12px 8px 14px;
-      border-radius: 11px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      background-color: var(--apple-surface);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--apple-ink);
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .filter-dropdown-trigger:hover {
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-
-    .filter-dropdown-trigger:focus-visible {
-      outline: none;
-      border-color: var(--apple-blue);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
-    }
-
-    .filter-dropdown-chevron {
-      width: 15px;
-      height: 15px;
-      color: var(--apple-tertiary);
-      flex-shrink: 0;
-      transition: transform 0.16s ease;
-    }
-
-    .filter-dropdown-trigger[aria-expanded="true"] .filter-dropdown-chevron {
-      transform: rotate(180deg);
-    }
-
-    .filter-dropdown-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      z-index: 30;
-      min-width: 210px;
-      padding: 5px;
-      border-radius: 14px;
-      background-color: var(--apple-surface);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .filter-dropdown-option {
-      width: 100%;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
+    /* Top Header Row: Back Title + New Medicine */
+    .page-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--apple-ink);
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
+      min-height: 36px;
     }
 
-    .filter-dropdown-option:hover,
-    .filter-dropdown-option:focus-visible {
-      outline: none;
-      background-color: rgba(245, 245, 247, 0.95);
-    }
-
-    .filter-dropdown-option.is-selected {
-      font-weight: 600;
-      color: var(--apple-blue);
-      background-color: rgba(0, 113, 227, 0.07);
-    }
-
-    .filter-option-check {
-      width: 14px;
-      height: 14px;
-      color: var(--apple-blue);
-      flex-shrink: 0;
-      opacity: 0;
-    }
-
-    .filter-dropdown-option.is-selected .filter-option-check {
-      opacity: 1;
-    }
-
-    .filter-dropdown-divider {
-      height: 1px;
-      margin: 3px 6px;
-      background-color: var(--apple-hairline);
+    .page-header-row .page-title {
+      min-width: 0;
     }
 
     .new-medicine-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 14px;
-      border: 1px solid rgba(0, 113, 227, 0.16);
+      gap: 5px;
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border: 1px solid rgba(13, 148, 136, 0.9);
       border-radius: 11px;
-      background-color: rgba(0, 113, 227, 0.08);
-      color: var(--apple-blue);
+      background-color: var(--teal-bright);
+      box-shadow: 0 1px 3px rgba(13, 148, 136, 0.24);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: -0.005em;
       line-height: 1.25;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: opacity 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .new-medicine-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
     }
 
     .new-medicine-btn:hover {
-      background-color: rgba(0, 113, 227, 0.14);
-      border-color: rgba(0, 113, 227, 0.26);
+      background-color: var(--teal-primary);
+      border-color: var(--teal-primary);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
     }
 
     .new-medicine-btn:active {
@@ -200,13 +105,7 @@
 
     .new-medicine-btn:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.22);
-    }
-
-    @media (min-width: 640px) {
-      .filter-dropdown-trigger {
-        min-width: 172px;
-      }
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.26);
     }
 
     /* Clean Horizontal Medicine Row */
@@ -242,8 +141,8 @@
 
     .stock-admin-row.is-clickable:focus-visible {
       outline: none;
-      background-color: rgba(0, 113, 227, 0.05);
-      box-shadow: inset 0 0 0 2px rgba(0, 113, 227, 0.35);
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.32);
     }
 
     .stock-item-main {
@@ -274,16 +173,11 @@
     }
 
     .low-stock-pill {
-      display: inline-flex;
-      align-items: center;
       flex-shrink: 0;
-      padding: 1px 7px;
-      border-radius: 9999px;
-      background-color: rgba(245, 158, 11, 0.12);
       color: #B45309;
-      font-size: 10.5px;
-      font-weight: 600;
-      line-height: 1.5;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
       white-space: nowrap;
     }
 
@@ -348,30 +242,28 @@
       white-space: nowrap;
     }
 
-    /* Compact Apple-style Edit button inside row footer-right */
+    /* Minimal Apple-style text Edit button */
     .stock-edit-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-right: -5px;
-      padding: 4px 12px;
-      border: 1px solid rgba(0, 113, 227, 0.14);
-      border-radius: 8px;
-      background-color: rgba(0, 113, 227, 0.07);
-      color: var(--apple-blue);
+      margin-right: -8px;
+      padding: 3px 8px;
+      border: none;
+      border-radius: 9999px;
+      background-color: transparent;
+      color: var(--teal-primary);
       font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       letter-spacing: -0.005em;
       line-height: 1.25;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
     }
 
-    .stock-admin-row.is-clickable:hover .stock-edit-btn,
     .stock-edit-btn:hover {
-      background-color: rgba(0, 113, 227, 0.14);
-      border-color: rgba(0, 113, 227, 0.24);
+      background-color: rgba(13, 148, 136, 0.08);
     }
 
     .stock-edit-btn:active {
@@ -380,7 +272,7 @@
 
     .stock-edit-btn:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
     }
 
     @media (min-width: 640px) {
@@ -402,15 +294,15 @@
       }
 
       .stock-edit-btn {
-        margin-right: -6px;
+        margin-right: -8px;
       }
     }
 
     /* Inline Edit Card */
     .stock-edit-card {
       padding: 18px 20px;
-      border-color: rgba(0, 113, 227, 0.35);
-      box-shadow: 0 6px 20px rgba(0, 113, 227, 0.08);
+      border-color: rgba(15, 118, 110, 0.35);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
     }
 
     .stock-edit-form {
@@ -506,79 +398,107 @@
       color: var(--apple-tertiary);
     }
 
-    /* Additional Info Grouped Card */
-    .info-list-row {
-      padding: 15px 16px;
+    /* Stock Summary & Filter Strip */
+    .stock-summary-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stock-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .stock-summary-strip {
+        gap: 10px;
+      }
+    }
+
+    .stock-summary-tile {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--apple-hairline);
+      background-color: var(--apple-surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stock-summary-tile:hover {
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+
+    .stock-summary-tile:focus-visible {
+      outline: none;
+      border-color: var(--teal-primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+
+    .stock-summary-tile.is-active {
+      border-color: rgba(15, 118, 110, 0.45);
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: 0 1px 4px rgba(15, 118, 110, 0.08);
+    }
+
+    .summary-tile-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-secondary);
+      line-height: 1.3;
+    }
+
+    .stock-summary-tile.is-active .summary-tile-label {
+      color: var(--teal-primary);
+      font-weight: 600;
+    }
+
+    .summary-tile-value {
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--apple-ink);
+      line-height: 1.25;
+    }
+
+    .summary-tile-value.is-amber {
+      color: #B45309;
+    }
+
+    .stock-updated-meta {
+      margin: 0;
+      padding: 0 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--apple-hairline);
+      gap: 12px;
+      font-size: 12px;
+      color: var(--apple-tertiary);
     }
 
-    .info-list-row:last-child {
-      border-bottom: none;
-    }
-
-    .info-row-label {
-      font-size: 14px;
+    .stock-updated-meta-val {
       font-weight: 500;
       color: var(--apple-secondary);
     }
 
-    .info-row-value {
-      font-size: 14px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--apple-ink);
-      text-align: right;
-    }
-
-    .info-row-value.is-amber {
+    .stock-updated-meta-val.is-stale {
       color: #B45309;
-    }
-
-    .info-row-value.is-stale {
-      color: #D97706;
-      font-weight: 500;
-    }
-
-    @media (min-width: 640px) {
-      .info-list-row {
-        padding: 16px 20px;
-      }
     }
 
     .in-stock-section {
       display: flex;
       flex-direction: column;
       gap: 12px;
-    }
-
-    .stock-total-row {
-      padding: 4px 6px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .stock-total-text {
-      font-size: 12px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--apple-tertiary);
-    }
-
-    .stock-updated-text {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--apple-secondary);
-      text-align: right;
-    }
-
-    .stock-updated-text.is-stale {
-      color: #D97706;
     }
 
     .deleted-item {
@@ -686,12 +606,12 @@
     }
 
     .deleted-pill-restore {
-      background-color: rgba(0, 113, 227, 0.08);
-      color: var(--apple-blue);
+      background-color: rgba(15, 118, 110, 0.09);
+      color: var(--teal-deep);
     }
 
     .deleted-pill-restore:hover {
-      background-color: rgba(0, 113, 227, 0.15);
+      background-color: rgba(15, 118, 110, 0.16);
     }
 
     .deleted-pill-remove {
@@ -709,68 +629,23 @@
   <div class="page-shell">
     <main>
       <div class="view-stack">
-        <h1 class="page-title">
-          <a href="admin.html" class="page-back-link" title="Back to Admin">
-            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Manage Stock</span>
-          </a>
-        </h1>
-
-        <!-- Filter Dropdown & New Medicine Toolbar -->
-        <div class="stock-filter-bar">
-          <div class="filter-dropdown" id="stock-filter-dropdown">
-            <button id="stock-filter-trigger" type="button" class="filter-dropdown-trigger"
-              aria-haspopup="listbox" aria-expanded="false" aria-controls="stock-filter-menu"
-              onclick="toggleStockFilterMenu()">
-              <span id="stock-filter-label">All Stock</span>
-              <svg class="filter-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        <div class="page-header-row">
+          <h1 class="page-title">
+            <a href="admin.html" class="page-back-link" title="Back to Admin">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
-            </button>
-
-            <div id="stock-filter-menu" class="filter-dropdown-menu hidden" role="listbox"
-              aria-label="Filter stock view">
-              <button type="button" role="option" data-filter="all" aria-selected="true"
-                class="filter-dropdown-option is-selected" onclick="selectStockFilter('all')">
-                <span>All Stock</span>
-                <svg class="filter-option-check" fill="none" stroke="currentColor" stroke-width="2.2"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-              <button type="button" role="option" data-filter="low" aria-selected="false"
-                class="filter-dropdown-option" onclick="selectStockFilter('low')">
-                <span>Low Stock</span>
-                <svg class="filter-option-check" fill="none" stroke="currentColor" stroke-width="2.2"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-              <button type="button" role="option" data-filter="deleted" aria-selected="false"
-                class="filter-dropdown-option" onclick="selectStockFilter('deleted')">
-                <span>Recently Deleted</span>
-                <svg class="filter-option-check" fill="none" stroke="currentColor" stroke-width="2.2"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-              <div class="filter-dropdown-divider" role="separator"></div>
-              <button type="button" role="option" data-filter="info" aria-selected="false"
-                class="filter-dropdown-option" onclick="selectStockFilter('info')">
-                <span>Additional Info</span>
-                <svg class="filter-option-check" fill="none" stroke="currentColor" stroke-width="2.2"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
+              <span>Manage Stock</span>
+            </a>
+          </h1>
 
           <button id="add-stock-toggle-btn" type="button" onclick="openAddStockForm()"
-            class="new-medicine-btn">+ New Medicine</button>
+            class="new-medicine-btn">
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+            </svg>
+            <span>New Medicine</span>
+          </button>
         </div>
 
         <section id="add-stock-card" class="grouped-card hidden">
@@ -799,11 +674,11 @@
               </div>
 
               <div class="field-group">
-                <label for="add-stock-pack" class="field-label">Tablets in Strip</label>
+                <label for="add-stock-pack" class="field-label">Tablets</label>
                 <div class="pack-input-wrap">
                   <input id="add-stock-pack" type="number" min="1" step="1" required
                     class="field-input field-input-mono pack-number-input" placeholder="15" />
-                  <span class="pack-unit-suffix">Tablets in Strip</span>
+                  <span class="pack-unit-suffix">Tablets</span>
                 </div>
               </div>
             </div>
@@ -818,13 +693,34 @@
           </form>
         </section>
 
+        <!-- Stock Summary & Filter Strip -->
+        <div class="stock-summary-wrap">
+          <div class="stock-summary-strip" role="tablist" aria-label="Stock filter">
+            <button id="stock-tab-all" type="button" role="tab" aria-selected="true"
+              class="stock-summary-tile is-active" onclick="selectStockFilter('all')">
+              <span class="summary-tile-label">All Stock</span>
+              <span id="admin-info-total" class="summary-tile-value">0</span>
+            </button>
+            <button id="stock-tab-low" type="button" role="tab" aria-selected="false"
+              class="stock-summary-tile" onclick="selectStockFilter('low')">
+              <span class="summary-tile-label">Low Stock</span>
+              <span id="admin-info-low" class="summary-tile-value">0</span>
+            </button>
+            <button id="stock-tab-deleted" type="button" role="tab" aria-selected="false"
+              class="stock-summary-tile" onclick="selectStockFilter('deleted')">
+              <span class="summary-tile-label">Deleted</span>
+              <span id="admin-info-deleted" class="summary-tile-value">0</span>
+            </button>
+          </div>
+          <p class="stock-updated-meta">
+            <span>Stock Updated</span>
+            <span id="admin-info-updated" class="stock-updated-meta-val">8 Dec 2026</span>
+          </p>
+        </div>
+
         <div class="in-stock-section">
           <div id="admin-stock-list" class="view-stack">
             <!-- Populated by JavaScript -->
-          </div>
-          <div id="admin-stock-pagination" class="stock-total-row">
-            <span id="admin-stock-total" class="stock-total-text">Total 12</span>
-            <span id="admin-stock-updated" class="stock-updated-text"></span>
           </div>
         </div>
       </div>
@@ -839,12 +735,6 @@
 
   <script src="admin-shared.js"></script>
   <script>
-    const FILTER_LABELS = {
-      all: 'All Stock',
-      low: 'Low Stock',
-      deleted: 'Recently Deleted',
-      info: 'Additional Info',
-    };
     let profileState = loadProfileState();
     let stockState = loadStockState();
     let deletedStockState = loadDeletedStockState();
@@ -885,69 +775,26 @@
       };
     }
 
-    function updateAdminLastUpdatedDisplay() {
-      const el = document.getElementById('admin-stock-updated');
-      if (!el) return;
-      const { label, isStale } = getLastUpdatedInfo();
-      el.textContent = label;
-      el.classList.toggle('is-stale', isStale);
-    }
-
     function saveStockAndSync() {
       profileState = persistStock(profileState, stockState, deletedStockState);
-      updateAdminLastUpdatedDisplay();
-    }
-
-    function closeStockFilterMenu() {
-      const trigger = document.getElementById('stock-filter-trigger');
-      const menu = document.getElementById('stock-filter-menu');
-      if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      if (menu) menu.classList.add('hidden');
-    }
-
-    function toggleStockFilterMenu() {
-      const trigger = document.getElementById('stock-filter-trigger');
-      const menu = document.getElementById('stock-filter-menu');
-      if (!trigger || !menu) return;
-      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', String(!isOpen));
-      menu.classList.toggle('hidden', isOpen);
     }
 
     function selectStockFilter(filter) {
-      const nextFilter = filter === 'low' || filter === 'deleted' || filter === 'info' ? filter : 'all';
+      const nextFilter = filter === 'low' || filter === 'deleted' ? filter : 'all';
       currentStockFilter = nextFilter;
       editingStockIndex = null;
       expandedDeletedIndex = null;
 
-      const labelEl = document.getElementById('stock-filter-label');
-      if (labelEl) labelEl.textContent = FILTER_LABELS[nextFilter];
-
-      document.querySelectorAll('.filter-dropdown-option').forEach((option) => {
-        const isSelected = option.dataset.filter === nextFilter;
-        option.classList.toggle('is-selected', isSelected);
-        option.setAttribute('aria-selected', String(isSelected));
+      ['all', 'low', 'deleted'].forEach((key) => {
+        const tab = document.getElementById(`stock-tab-${key}`);
+        if (!tab) return;
+        const isActive = key === nextFilter;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
       });
 
-      closeStockFilterMenu();
       renderAdminStockList();
     }
-
-    document.addEventListener('click', (event) => {
-      const dropdown = document.getElementById('stock-filter-dropdown');
-      if (dropdown && !dropdown.contains(event.target)) {
-        closeStockFilterMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      const menu = document.getElementById('stock-filter-menu');
-      if (!menu || menu.classList.contains('hidden')) return;
-      if (event.key === 'Escape') {
-        closeStockFilterMenu();
-        document.getElementById('stock-filter-trigger')?.focus();
-      }
-    });
 
     function openAddStockForm() {
       editingStockIndex = null;
@@ -965,14 +812,14 @@
     }
 
     function normalizePackText(packStr) {
-      return String(packStr || '').replace(/\s*\/\s*strip\b/gi, ' in Strip');
+      return String(packStr || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
     }
 
     function parsePackParts(packStr) {
       const normalized = normalizePackText(packStr);
       const match = /^\s*(\d+)\s*(.*)$/.exec(normalized);
-      if (!match) return { count: '', unit: 'Tablets in Strip' };
-      const unit = match[2].trim() || 'Tablets in Strip';
+      if (!match) return { count: '', unit: 'Tablets' };
+      const unit = match[2].trim() || 'Tablets';
       return { count: match[1], unit };
     }
 
@@ -980,8 +827,11 @@
       const num = parseInt(countVal, 10);
       if (Number.isNaN(num) || num < 1) return '';
       const { unit } = parsePackParts(existingPack);
-      if (!existingPack || /tablets?\s+(?:\/|in)\s+strip/i.test(unit)) {
-        return `${num} ${num === 1 ? 'Tablet' : 'Tablets'} in Strip`;
+      if (!existingPack || /^tablets?$/i.test(unit)) {
+        return `${num} ${num === 1 ? 'Tablet' : 'Tablets'}`;
+      }
+      if (/^capsules?$/i.test(unit)) {
+        return `${num} ${num === 1 ? 'Capsule' : 'Capsules'}`;
       }
       return `${num} ${unit}`;
     }
@@ -1090,10 +940,9 @@
       showToast('Medicine removed');
     }
 
-    // Compact pack label for list rows: "15 Tablets in Strip" -> "15 tablets"
+    // Compact pack label for list rows: "15 Tablets" -> "15 tablets"
     function shortPackText(packStr) {
       return normalizePackText(packStr)
-        .replace(/\s+in\s+strip\b/i, '')
         .replace(/\b(Tablets?|Capsules?)\b/i, (w) => w.toLowerCase())
         .trim();
     }
@@ -1151,39 +1000,36 @@
         `;
     }
 
-    function renderAdditionalInfoCard() {
-      const totalCount = stockState.length;
-      const lowCount = stockState.filter((m) => m.status === 'Low Stock').length;
-      const { fullLabel, isStale } = getLastUpdatedInfo();
+    function updateAdminInfoCard() {
+      const totalEl = document.getElementById('admin-info-total');
+      const lowEl = document.getElementById('admin-info-low');
+      const deletedEl = document.getElementById('admin-info-deleted');
+      const updatedEl = document.getElementById('admin-info-updated');
 
-      return `
-        <section class="grouped-card" aria-label="Additional Stock Info">
-          <div class="info-list-row">
-            <span class="info-row-label">Total Stock</span>
-            <span class="info-row-value">${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}</span>
-          </div>
-          <div class="info-list-row">
-            <span class="info-row-label">Total Low Stock</span>
-            <span class="info-row-value${lowCount > 0 ? ' is-amber' : ''}">${lowCount} ${lowCount === 1 ? 'medicine' : 'medicines'}</span>
-          </div>
-          <div class="info-list-row">
-            <span class="info-row-label">Last Updated</span>
-            <span class="info-row-value${isStale ? ' is-stale' : ''}">${escapeHtml(fullLabel)}</span>
-          </div>
-        </section>
-      `;
+      if (totalEl) {
+        totalEl.textContent = String(stockState.length);
+      }
+
+      if (lowEl) {
+        const lowCount = stockState.filter((m) => m.status === 'Low Stock').length;
+        lowEl.textContent = String(lowCount);
+        lowEl.classList.toggle('is-amber', lowCount > 0);
+      }
+
+      if (deletedEl) {
+        deletedEl.textContent = String(deletedStockState.length);
+      }
+
+      if (updatedEl) {
+        const { fullLabel, isStale } = getLastUpdatedInfo();
+        updatedEl.textContent = fullLabel;
+        updatedEl.classList.toggle('is-stale', isStale);
+      }
     }
 
     function renderAdminStockList() {
+      updateAdminInfoCard();
       const container = document.getElementById('admin-stock-list');
-      const paginationEl = document.getElementById('admin-stock-pagination');
-      const totalEl = document.getElementById('admin-stock-total');
-
-      if (currentStockFilter === 'info') {
-        container.innerHTML = renderAdditionalInfoCard();
-        if (paginationEl) paginationEl.classList.add('hidden');
-        return;
-      }
 
       const isDeletedView = currentStockFilter === 'deleted';
 
@@ -1200,15 +1046,8 @@
             ? 'No low stock medicines right now.'
             : 'No medicines found.';
         container.innerHTML = `<section class="grouped-card"><div class="stock-empty-card">${emptyText}</div></section>`;
-        if (paginationEl) paginationEl.classList.add('hidden');
         return;
       }
-
-      if (paginationEl) paginationEl.classList.remove('hidden');
-      if (totalEl) {
-        totalEl.textContent = `Total ${visibleEntries.length}`;
-      }
-      updateAdminLastUpdatedDisplay();
 
       if (isDeletedView) {
         container.innerHTML = `<section class="grouped-card">${visibleEntries
@@ -1270,7 +1109,7 @@
               </div>
 
               <div class="field-group">
-                <label for="edit-stock-pack-${index}" class="field-label">Tablets in Strip</label>
+                <label for="edit-stock-pack-${index}" class="field-label">${/^capsules?$/i.test(packUnit) ? 'Capsules' : /^tablets?$/i.test(packUnit) ? 'Tablets' : 'Pack'}</label>
                 <div class="pack-input-wrap">
                   <input id="edit-stock-pack-${index}" type="number" min="1" step="1" required
                     class="field-input field-input-mono pack-number-input"

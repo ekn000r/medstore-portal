@@ -4,7 +4,10 @@
   --apple-ink: #1D1D1F;
   --apple-secondary: #6E6E73;
   --apple-tertiary: #86868B;
-  --apple-blue: #0071E3;
+  --teal-primary: #0F766E;
+  --teal-bright: #0D9488;
+  --teal-deep: #115E59;
+  --apple-blue: var(--teal-primary);
   --apple-red: #DC2626;
   --apple-hairline: rgba(0, 0, 0, 0.06);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans Devanagari", sans-serif;
@@ -35,8 +38,8 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.15);
-  color: var(--apple-blue);
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--teal-primary);
 }
 
 .hidden {
@@ -116,7 +119,7 @@ body {
 
 .page-back-link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.22);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
 }
 
 .page-back-link svg {
@@ -235,8 +238,8 @@ body {
 
 .field-input:focus {
   background-color: var(--apple-surface);
-  border-color: var(--apple-blue);
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+  border-color: var(--teal-primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
 .field-input::placeholder {
@@ -280,12 +283,12 @@ textarea.field-input {
 }
 
 .btn-pill-primary {
-  background-color: var(--apple-blue);
+  background-color: var(--teal-primary);
   color: #FFFFFF;
 }
 
 .btn-pill-primary:hover {
-  opacity: 0.9;
+  background-color: var(--teal-deep);
 }
 
 .btn-pill-secondary {
@@ -318,11 +321,11 @@ textarea.field-input {
 
 .btn-pill-blue-ghost {
   background-color: transparent;
-  color: var(--apple-blue);
+  color: var(--teal-bright);
 }
 
 .btn-pill-blue-ghost:hover {
-  background-color: rgba(0, 113, 227, 0.08);
+  background-color: rgba(13, 148, 136, 0.08);
 }
 
 /* Toast */

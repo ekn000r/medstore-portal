@@ -3,21 +3,21 @@ const STORAGE_KEY_STOCK = 'calibro_admin_stock_v1';
 const STORAGE_KEY_DELETED_STOCK = 'calibro_admin_deleted_stock_v1';
 
 const defaultStockList = [
-  { brand: 'Dolo 650mg', salt: 'Paracetamol IP 650 mg', pack: '15 Tablets in Strip', mrp: '₹33', status: 'In Stock' },
-  { brand: 'Pan-D', salt: 'Pantoprazole 40 mg + Domperidone 30 mg', pack: '15 Capsules in Strip', mrp: '₹210', status: 'In Stock' },
-  { brand: 'Augmentin 625 Duo', salt: 'Amoxicillin 500 mg + Clavulanic Acid 125 mg', pack: '10 Tablets in Strip', mrp: '₹223', status: 'In Stock' },
-  { brand: 'Telma 40', salt: 'Telmisartan IP 40 mg', pack: '30 Tablets in Strip', mrp: '₹360', status: 'In Stock' },
-  { brand: 'Glycomet-GP 2', salt: 'Glimepiride 2 mg + Metformin 500 mg', pack: '15 Tablets in Strip', mrp: '₹198', status: 'In Stock' },
-  { brand: 'Allegra 120mg', salt: 'Fexofenadine Hydrochloride 120 mg', pack: '10 Tablets in Strip', mrp: '₹228', status: 'In Stock' },
-  { brand: 'Azithral 500', salt: 'Azithromycin IP 500 mg', pack: '5 Tablets in Strip', mrp: '₹119.50', status: 'Low Stock' },
-  { brand: 'Shelcal 500', salt: 'Elemental Calcium 500 mg + Vitamin D3', pack: '15 Tablets in Strip', mrp: '₹145', status: 'In Stock' },
-  { brand: 'Ecosprin 75', salt: 'Aspirin Gastro-Resistant IP 75 mg', pack: '14 Tablets in Strip', mrp: '₹5.50', status: 'In Stock' },
+  { brand: 'Dolo 650mg', salt: 'Paracetamol IP 650 mg', pack: '15 Tablets', mrp: '₹33', status: 'In Stock' },
+  { brand: 'Pan-D', salt: 'Pantoprazole 40 mg + Domperidone 30 mg', pack: '15 Capsules', mrp: '₹210', status: 'In Stock' },
+  { brand: 'Augmentin 625 Duo', salt: 'Amoxicillin 500 mg + Clavulanic Acid 125 mg', pack: '10 Tablets', mrp: '₹223', status: 'In Stock' },
+  { brand: 'Telma 40', salt: 'Telmisartan IP 40 mg', pack: '30 Tablets', mrp: '₹360', status: 'In Stock' },
+  { brand: 'Glycomet-GP 2', salt: 'Glimepiride 2 mg + Metformin 500 mg', pack: '15 Tablets', mrp: '₹198', status: 'In Stock' },
+  { brand: 'Allegra 120mg', salt: 'Fexofenadine Hydrochloride 120 mg', pack: '10 Tablets', mrp: '₹228', status: 'In Stock' },
+  { brand: 'Azithral 500', salt: 'Azithromycin IP 500 mg', pack: '5 Tablets', mrp: '₹119.50', status: 'Low Stock' },
+  { brand: 'Shelcal 500', salt: 'Elemental Calcium 500 mg + Vitamin D3', pack: '15 Tablets', mrp: '₹145', status: 'In Stock' },
+  { brand: 'Ecosprin 75', salt: 'Aspirin Gastro-Resistant IP 75 mg', pack: '14 Tablets', mrp: '₹5.50', status: 'In Stock' },
   { brand: 'Ascoril LS Syrup', salt: 'Levosalbutamol + Ambroxol + Guaiphenesin', pack: '100 ml Bottle', mrp: '₹128', status: 'In Stock' },
-  { brand: 'Montair LC', salt: 'Montelukast 10 mg + Levocetirizine 5 mg', pack: '15 Tablets in Strip', mrp: '₹330', status: 'Low Stock' },
+  { brand: 'Montair LC', salt: 'Montelukast 10 mg + Levocetirizine 5 mg', pack: '15 Tablets', mrp: '₹330', status: 'Low Stock' },
   { brand: 'Volini Gel', salt: 'Diclofenac Diethylamine + Methyl Salicylate', pack: '30 g Tube', mrp: '₹135', status: 'In Stock' },
-  { brand: 'Crocin Advance', salt: 'Paracetamol IP 500 mg', pack: '15 Tablets in Strip', mrp: '₹20', status: 'In Stock' },
-  { brand: 'Becosules', salt: 'Vitamin B-Complex + Vitamin C', pack: '20 Capsules in Strip', mrp: '₹54', status: 'In Stock' },
-  { brand: 'Atorva 10', salt: 'Atorvastatin IP 10 mg', pack: '15 Tablets in Strip', mrp: '₹92', status: 'Low Stock' },
+  { brand: 'Crocin Advance', salt: 'Paracetamol IP 500 mg', pack: '15 Tablets', mrp: '₹20', status: 'In Stock' },
+  { brand: 'Becosules', salt: 'Vitamin B-Complex + Vitamin C', pack: '20 Capsules', mrp: '₹54', status: 'In Stock' },
+  { brand: 'Atorva 10', salt: 'Atorvastatin IP 10 mg', pack: '15 Tablets', mrp: '₹92', status: 'Low Stock' },
 ];
 
 const defaultProfile = {
