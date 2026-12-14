@@ -176,6 +176,59 @@
       border-top: 1px solid var(--apple-hairline);
     }
 
+    .list-row-toggle {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .apple-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .apple-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .apple-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #E5E5EA;
+      transition: background-color 0.18s ease, box-shadow 0.15s ease;
+    }
+
+    .apple-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease;
+    }
+
+    .apple-switch input:checked + .apple-switch-track {
+      background-color: var(--apple-blue);
+    }
+
+    .apple-switch input:checked + .apple-switch-track::after {
+      transform: translateX(16px);
+    }
+
+    .apple-switch input:focus-visible + .apple-switch-track {
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+    }
+
     .stock-search-wrap {
       position: relative;
       width: 100%;
@@ -323,6 +376,7 @@
       justify-content: space-between;
       gap: 16px;
       border-bottom: 1px solid var(--apple-hairline);
+      cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
@@ -332,6 +386,16 @@
 
     .stock-row:hover {
       background-color: rgba(245, 245, 247, 0.55);
+    }
+
+    .stock-row:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.28);
+    }
+
+    .stock-row.is-expanded {
+      background-color: rgba(245, 245, 247, 0.72);
     }
 
     .stock-row-main {
@@ -365,7 +429,17 @@
       font-size: 12px;
       color: var(--apple-secondary);
       line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-row.is-expanded .stock-row-sub {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
       overflow-wrap: anywhere;
+      color: var(--apple-ink);
     }
 
     .stock-row-pack {
@@ -535,7 +609,7 @@
 
       <!-- MEDICINE STOCK -->
       <div id="view-stock" class="stock-stack">
-        <div class="stock-search-wrap">
+        <div id="stock-search-wrap" class="stock-search-wrap hidden">
           <svg class="stock-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
             aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -572,6 +646,22 @@
               <span class="row-label">Stock Updated</span>
               <span id="display-last-updated" class="row-value">8 Dec 2026</span>
             </div>
+
+            <label class="list-row list-row-toggle" for="stock-search-toggle">
+              <span class="row-label">Show Search Bar</span>
+              <span class="apple-switch">
+                <input id="stock-search-toggle" type="checkbox" onchange="toggleStockSearch(this.checked)" />
+                <span class="apple-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="list-row list-row-toggle" for="stock-mg-toggle">
+              <span class="row-label">Show mg Number</span>
+              <span class="apple-switch">
+                <input id="stock-mg-toggle" type="checkbox" checked onchange="toggleMgNumbers(this.checked)" />
+                <span class="apple-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
           </div>
         </section>
 
@@ -699,6 +789,39 @@
 
     const STOCK_PAGE_SIZE = 10;
     let currentStockPage = 1;
+    let expandedStockIndex = null;
+    let showMgNumbers = true;
+
+    function toggleMgNumbers(isVisible) {
+      showMgNumbers = Boolean(isVisible);
+      renderStockPage();
+    }
+
+    function formatSaltText(salt) {
+      const raw = String(salt ?? '').trim();
+      if (showMgNumbers) return raw;
+      return raw
+        .replace(/\s*\b\d+(?:\.\d+)?\s*mg\b/gi, '')
+        .replace(/\s*\+\s*(?=\+|$)/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    function toggleStockSearch(isVisible) {
+      const wrap = document.getElementById('stock-search-wrap');
+      const input = document.getElementById('stock-search-input');
+      if (!wrap) return;
+
+      const show = Boolean(isVisible);
+      wrap.classList.toggle('hidden', !show);
+
+      if (show) {
+        if (input) input.focus();
+      } else if (input && input.value.length > 0) {
+        input.value = '';
+        handleStockSearch();
+      }
+    }
 
     function updateSearchClearVisibility() {
       const input = document.getElementById('stock-search-input');
@@ -710,6 +833,7 @@
 
     function handleStockSearch() {
       currentStockPage = 1;
+      expandedStockIndex = null;
       updateSearchClearVisibility();
       renderStockPage();
     }
@@ -724,7 +848,25 @@
 
     function changeStockPage(delta) {
       currentStockPage += delta;
+      expandedStockIndex = null;
       renderStockPage();
+    }
+
+    function toggleStockRow(index) {
+      expandedStockIndex = expandedStockIndex === index ? null : index;
+      const rows = document.querySelectorAll('#stock-list-container .stock-row');
+      rows.forEach((row) => {
+        const isOpen = Number(row.dataset.stockIndex) === expandedStockIndex;
+        row.classList.toggle('is-expanded', isOpen);
+        row.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    function handleStockRowKey(event, index) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleStockRow(index);
+      }
     }
 
     function escapeHtml(value) {
@@ -774,6 +916,8 @@
 
       container.innerHTML = pageItems
         .map((med) => {
+          const itemIndex = stockList.indexOf(med);
+          const isExpanded = expandedStockIndex === itemIndex;
           const statusNote =
             med.status === 'Low Stock'
               ? '<span class="stock-row-status-low">Low stock</span>'
@@ -784,14 +928,17 @@
           const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
           const packText = String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
           const packHtml = packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
+          const saltText = formatSaltText(med.salt);
           return `
-          <div class="stock-row">
+          <div class="stock-row${isExpanded ? ' is-expanded' : ''}" data-stock-index="${itemIndex}"
+            role="button" tabindex="0" aria-expanded="${isExpanded}"
+            onclick="toggleStockRow(${itemIndex})" onkeydown="handleStockRowKey(event, ${itemIndex})">
             <div class="stock-row-main">
               <div class="stock-row-top">
                 <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
                 ${statusNote}
               </div>
-              <p class="stock-row-sub">${escapeHtml(med.salt)}</p>
+              <p class="stock-row-sub" title="${escapeHtml(saltText)}">${escapeHtml(saltText)}</p>
             </div>
             <div class="stock-row-meta">
               ${packHtml}
