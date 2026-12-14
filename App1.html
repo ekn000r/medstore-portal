@@ -88,9 +88,9 @@
       gap: 4px;
       padding: 3px;
       width: 100%;
-      max-width: 300px;
+      max-width: 324px;
       border-radius: 12px;
-      background-color: rgba(118, 118, 128, 0.12);
+      background-color: rgba(15, 118, 110, 0.09);
     }
 
     .segment-btn {
@@ -98,12 +98,23 @@
       border-radius: 9px;
       padding: 7px 12px;
       background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       color: var(--apple-secondary);
+      white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segment-btn-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .segment-btn.active {
@@ -176,7 +187,7 @@
       transform: translateY(-50%);
       width: 15px;
       height: 15px;
-      color: var(--apple-tertiary);
+      color: rgba(15, 118, 110, 0.68);
       pointer-events: none;
       transition: color 0.15s ease;
     }
@@ -189,14 +200,14 @@
       width: 100%;
       padding: 11px 36px 11px 38px;
       border-radius: 14px;
-      border: 1px solid var(--apple-hairline);
-      background-color: var(--apple-surface);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      background-color: #F7FAFA;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.04);
       font-family: inherit;
       font-size: 16px;
       color: var(--apple-ink);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     @media (min-width: 640px) {
@@ -206,14 +217,15 @@
     }
 
     .stock-search-input::placeholder {
-      color: var(--apple-tertiary);
+      color: #4E7A75;
     }
 
     .stock-search-input:hover {
-      border-color: rgba(0, 0, 0, 0.14);
+      border-color: rgba(15, 118, 110, 0.34);
     }
 
     .stock-search-input:focus {
+      background-color: var(--apple-surface);
       border-color: var(--apple-blue);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
@@ -962,9 +974,23 @@
       <div class="segmented-wrap">
         <div class="segmented-control" role="tablist" aria-label="Page View">
           <button id="nav-btn-profile" type="button" role="tab" aria-selected="true"
-            onclick="switchMainPage('profile')" class="segment-btn active">Profile</button>
+            onclick="switchMainPage('profile')" class="segment-btn active">
+            <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
+            </svg>
+            <span>Profile</span>
+          </button>
           <button id="nav-btn-stock" type="button" role="tab" aria-selected="false"
-            onclick="switchMainPage('stock')" class="segment-btn">Medicine Stock</button>
+            onclick="switchMainPage('stock')" class="segment-btn">
+            <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+            </svg>
+            <span>Medicine Stock</span>
+          </button>
         </div>
       </div>
 
