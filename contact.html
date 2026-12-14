@@ -129,12 +129,13 @@
 
     /* Quick Action Strip */
     .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
       gap: 10px;
     }
 
     .quick-action-card {
+      flex: 1 1 0;
+      min-width: 0;
       background-color: var(--apple-surface);
       border: 1px solid var(--apple-hairline);
       border-radius: 16px;
@@ -341,19 +342,6 @@
             <span class="quick-action-label">Call</span>
           </a>
 
-          <a id="action-whatsapp" href="https://wa.me/919839042110" target="_blank" rel="noopener noreferrer"
-            class="quick-action-card">
-            <span class="quick-action-icon" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"
-                viewBox="0 0 24 24">
-                <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 7.9 19.7L3 20z" />
-                <path
-                  d="M9.5 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.8 1.6.9.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5 0 .6-.4 1.3-1 1.6-.5.3-1.2.3-2 .1-1.3-.3-2.9-1.2-4.3-2.6-1.4-1.4-2.3-3-2.6-4.3-.2-.8-.2-1.5.2-2z" />
-              </svg>
-            </span>
-            <span class="quick-action-label">WhatsApp</span>
-          </a>
-
           <a id="action-instagram" href="https://instagram.com/shreebalajimedical" target="_blank"
             rel="noopener noreferrer" class="quick-action-card">
             <span class="quick-action-icon" aria-hidden="true">
@@ -488,7 +476,6 @@
       const waHref = `https://wa.me/${waDigits}`;
       document.getElementById('contact-whatsapp-text').textContent = data.whatsapp;
       document.getElementById('contact-whatsapp').href = waHref;
-      document.getElementById('action-whatsapp').href = waHref;
 
       const igRow = document.getElementById('contact-instagram-row');
       const igAction = document.getElementById('action-instagram');

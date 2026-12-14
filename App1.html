@@ -106,6 +106,7 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--apple-secondary);
+      text-decoration: none;
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
@@ -356,13 +357,13 @@
       font-variant-numeric: tabular-nums;
       font-size: 14px;
       font-weight: 600;
-      color: var(--apple-ink);
+      color: var(--apple-blue);
       line-height: 1.35;
     }
 
     .price-rupee {
       font-family: var(--font-sans);
-      color: var(--apple-tertiary);
+      color: rgba(15, 118, 110, 0.72);
       font-size: 11px;
       font-weight: 500;
       margin-right: 1px;
@@ -972,26 +973,24 @@
     <main>
       <!-- TOP SEGMENTED TOGGLE (Left: Profile | Right: Medicine Stock) -->
       <div class="segmented-wrap">
-        <div class="segmented-control" role="tablist" aria-label="Page View">
-          <button id="nav-btn-profile" type="button" role="tab" aria-selected="true"
-            onclick="switchMainPage('profile')" class="segment-btn active">
+        <nav class="segmented-control" aria-label="Page View">
+          <a id="nav-btn-profile" href="App1.html" class="segment-btn active" aria-current="page">
             <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
               aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
             </svg>
             <span>Profile</span>
-          </button>
-          <button id="nav-btn-stock" type="button" role="tab" aria-selected="false"
-            onclick="switchMainPage('stock')" class="segment-btn">
+          </a>
+          <a id="nav-btn-stock" href="medicine.html" class="segment-btn">
             <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
               aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
             </svg>
             <span>Medicine Stock</span>
-          </button>
-        </div>
+          </a>
+        </nav>
       </div>
 
       <!-- PAGE 1: PROFILE -->
@@ -1092,62 +1091,6 @@
         </div>
       </section>
 
-      </div>
-
-      <!-- PAGE 2: MEDICINE STOCK -->
-      <div id="view-stock" class="stock-stack hidden">
-        <div class="stock-search-wrap">
-          <svg class="stock-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-          </svg>
-          <input id="stock-search-input" type="text" oninput="handleStockSearch()"
-            placeholder="Search medicine or salt…" aria-label="Search medicine or salt"
-            class="stock-search-input" />
-          <button id="stock-search-clear" type="button" onclick="clearStockSearch()"
-            class="stock-search-clear hidden" aria-label="Clear search">
-            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <section class="grouped-card" aria-label="Additional Information">
-          <button id="stock-info-toggle" type="button" class="accordion-trigger"
-            aria-expanded="false" aria-controls="stock-info-panel" onclick="toggleStockInfoCard()">
-            <span>Additional Information</span>
-            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <div id="stock-info-panel" class="accordion-panel hidden">
-            <div class="list-row">
-              <span class="row-label">Total Stock</span>
-              <span id="stock-info-total" class="row-value row-value-num">0 medicines</span>
-            </div>
-
-            <div class="list-row">
-              <span class="row-label">Stock Updated</span>
-              <span id="display-last-updated" class="row-value">8 Dec 2026</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="stock-list-container" class="grouped-card">
-          <!-- Populated by JavaScript -->
-        </section>
-
-        <div id="stock-empty-msg" class="stock-empty-card hidden">
-          No matching medicines found.
-        </div>
-
-        <div id="stock-pagination" class="stock-pagination">
-          <button id="stock-prev-btn" type="button" onclick="changeStockPage(-1)" class="page-btn hidden">&lsaquo; Previous</button>
-          <button id="stock-next-btn" type="button" onclick="changeStockPage(1)" class="page-btn">Next &rsaquo;</button>
-        </div>
       </div>
     </main>
 
@@ -1663,184 +1606,6 @@
       const printQrCanvas = document.createElement('canvas');
       QRGenerator.renderToCanvas(printQrCanvas, storeState.portalUrl, 240);
       document.getElementById('print-qr-img').src = printQrCanvas.toDataURL('image/png');
-
-      updateStockInfoCard();
-      renderStockPage();
-    }
-
-    function toggleStockInfoCard() {
-      const btn = document.getElementById('stock-info-toggle');
-      const panel = document.getElementById('stock-info-panel');
-      if (!btn || !panel) return;
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!isExpanded));
-      panel.classList.toggle('hidden', isExpanded);
-    }
-
-    function switchMainPage(page) {
-      const isProfile = page === 'profile';
-      const profileBtn = document.getElementById('nav-btn-profile');
-      const stockBtn = document.getElementById('nav-btn-stock');
-
-      profileBtn.classList.toggle('active', isProfile);
-      profileBtn.setAttribute('aria-selected', String(isProfile));
-      stockBtn.classList.toggle('active', !isProfile);
-      stockBtn.setAttribute('aria-selected', String(!isProfile));
-
-      document.getElementById('view-profile').classList.toggle('hidden', !isProfile);
-      document.getElementById('view-stock').classList.toggle('hidden', isProfile);
-    }
-
-    function parseLocalDate(dateStr) {
-      const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
-      if (isoMatch) {
-        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-      }
-      const parsed = new Date(dateStr);
-      return Number.isNaN(parsed.getTime())
-        ? null
-        : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-    }
-
-    function updateStockInfoCard() {
-      const totalEl = document.getElementById('stock-info-total');
-      const lastUpdatedEl = document.getElementById('display-last-updated');
-
-      if (totalEl) {
-        const totalCount = stockList.length;
-        totalEl.textContent = `${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}`;
-      }
-
-      if (!lastUpdatedEl) return;
-
-      const updatedDate = parseLocalDate(storeState.lastUpdated);
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (!updatedDate) {
-        lastUpdatedEl.classList.add('row-value-stale');
-        lastUpdatedEl.textContent = 'Medicine stock is not up to date';
-        return;
-      }
-
-      const diffDays = Math.max(0, Math.floor((today - updatedDate) / 86400000));
-      if (diffDays > 7) {
-        lastUpdatedEl.classList.add('row-value-stale');
-        lastUpdatedEl.textContent = 'Medicine stock is not up to date';
-        return;
-      }
-
-      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      lastUpdatedEl.classList.remove('row-value-stale');
-      lastUpdatedEl.textContent = `${updatedDate.getDate()} ${MONTHS_SHORT[updatedDate.getMonth()]} ${updatedDate.getFullYear()}`;
-    }
-
-    const STOCK_PAGE_SIZE = 10;
-    let currentStockPage = 1;
-
-    function updateSearchClearVisibility() {
-      const input = document.getElementById('stock-search-input');
-      const clearBtn = document.getElementById('stock-search-clear');
-      if (clearBtn && input) {
-        clearBtn.classList.toggle('hidden', input.value.length === 0);
-      }
-    }
-
-    function handleStockSearch() {
-      currentStockPage = 1;
-      updateSearchClearVisibility();
-      renderStockPage();
-    }
-
-    function clearStockSearch() {
-      const input = document.getElementById('stock-search-input');
-      if (!input) return;
-      input.value = '';
-      handleStockSearch();
-      input.focus();
-    }
-
-    function changeStockPage(delta) {
-      currentStockPage += delta;
-      renderStockPage();
-    }
-
-    function renderStockPage() {
-      const input = document.getElementById('stock-search-input');
-      const query = input ? input.value.trim().toLowerCase() : '';
-      const container = document.getElementById('stock-list-container');
-      const emptyMsg = document.getElementById('stock-empty-msg');
-      const pagination = document.getElementById('stock-pagination');
-      const prevBtn = document.getElementById('stock-prev-btn');
-      const nextBtn = document.getElementById('stock-next-btn');
-
-      const statusRank = { 'In Stock': 0, 'Low Stock': 1, 'Out of Stock': 2 };
-      const filtered = stockList
-        .filter((m) => m.brand.toLowerCase().includes(query) || m.salt.toLowerCase().includes(query))
-        .sort((a, b) => (statusRank[a.status] ?? 99) - (statusRank[b.status] ?? 99));
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        container.classList.add('hidden');
-        emptyMsg.classList.remove('hidden');
-        pagination.classList.add('hidden');
-        return;
-      }
-
-      const totalPages = Math.ceil(filtered.length / STOCK_PAGE_SIZE);
-      if (currentStockPage < 1) currentStockPage = 1;
-      if (currentStockPage > totalPages) currentStockPage = totalPages;
-
-      const startIdx = (currentStockPage - 1) * STOCK_PAGE_SIZE;
-      const pageItems = filtered.slice(startIdx, startIdx + STOCK_PAGE_SIZE);
-
-      container.classList.remove('hidden');
-      emptyMsg.classList.add('hidden');
-      pagination.classList.toggle('hidden', totalPages <= 1);
-
-      const isFirstPage = currentStockPage <= 1;
-      const isLastPage = currentStockPage >= totalPages;
-
-      prevBtn.classList.toggle('hidden', isFirstPage);
-      nextBtn.classList.toggle('hidden', isLastPage);
-
-      function escapeHtml(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      container.innerHTML = pageItems
-        .map((med) => {
-          const statusNote =
-            med.status === 'Low Stock'
-              ? '<span class="stock-row-status-low">Low stock</span>'
-              : med.status === 'Out of Stock'
-                ? '<span class="stock-row-status-out">Out of stock</span>'
-                : '';
-          const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
-          const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
-          const packText = String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
-          const packHtml = packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
-          return `
-          <div class="stock-row">
-            <div class="stock-row-main">
-              <div class="stock-row-top">
-                <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
-                ${statusNote}
-              </div>
-              <p class="stock-row-sub">${escapeHtml(med.salt)}</p>
-            </div>
-            <div class="stock-row-meta">
-              ${packHtml}
-              <span class="stock-row-mrp">${priceHtml}</span>
-            </div>
-          </div>
-        `;
-        })
-        .join('');
     }
 
     // Download High-Resolution QR Code PNG
@@ -1946,6 +1711,10 @@
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
       }, 2800);
+    }
+
+    if (window.location.hash.toLowerCase() === '#stock') {
+      window.location.replace('medicine.html');
     }
 
     // Initial Render

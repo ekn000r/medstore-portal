@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine Stock — Shree Balaji Medical Store</title>
+  <!-- Inter & Noto Sans Devanagari Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --apple-bg: #F1F5F4;
+      --apple-surface: #FFFFFF;
+      --apple-ink: #1D1D1F;
+      --apple-secondary: #6E6E73;
+      --apple-tertiary: #86868B;
+      --apple-blue: #0F766E;
+      --apple-hairline: rgba(0, 0, 0, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans Devanagari", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--apple-bg);
+      color: var(--apple-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(15, 118, 110, 0.14);
+      color: var(--apple-blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout */
+    .page-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 40px 24px 24px;
+      }
+    }
+
+    /* Top iOS Segmented Control */
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      width: 100%;
+      max-width: 324px;
+      border-radius: 12px;
+      background-color: rgba(15, 118, 110, 0.09);
+    }
+
+    .segment-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .segment-btn-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .segment-btn.active {
+      background-color: var(--apple-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.24);
+    }
+
+    /* Medicine Stock Page (Minimal Grouped List — Matches Profile) */
+    .stock-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 15px 20px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: rgba(245, 245, 247, 0.65);
+    }
+
+    .accordion-trigger:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.28);
+    }
+
+    .accordion-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      border-top: 1px solid var(--apple-hairline);
+    }
+
+    .stock-search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .stock-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: rgba(15, 118, 110, 0.68);
+      pointer-events: none;
+      transition: color 0.15s ease;
+    }
+
+    .stock-search-wrap:focus-within .stock-search-icon {
+      color: var(--apple-blue);
+    }
+
+    .stock-search-input {
+      width: 100%;
+      padding: 11px 36px 11px 38px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      background-color: #F7FAFA;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.04);
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--apple-ink);
+      outline: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .stock-search-input {
+        font-size: 14px;
+      }
+    }
+
+    .stock-search-input::placeholder {
+      color: #4E7A75;
+    }
+
+    .stock-search-input:hover {
+      border-color: rgba(15, 118, 110, 0.34);
+    }
+
+    .stock-search-input:focus {
+      background-color: var(--apple-surface);
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .stock-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 9999px;
+      background-color: rgba(142, 142, 147, 0.18);
+      color: var(--apple-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .stock-search-clear:hover {
+      background-color: rgba(142, 142, 147, 0.28);
+      color: var(--apple-ink);
+    }
+
+    .stock-search-clear svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Apple Grouped List Cards */
+    .grouped-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .list-row {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .row-label {
+      font-size: 13px;
+      color: var(--apple-secondary);
+      flex-shrink: 0;
+    }
+
+    .row-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: right;
+    }
+
+    .row-value-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-blue);
+      font-weight: 600;
+    }
+
+    .row-value-stale {
+      color: #D97706;
+    }
+
+    .stock-empty-card {
+      background-color: var(--apple-surface);
+      border: 1px solid var(--apple-hairline);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--apple-tertiary);
+    }
+
+    .stock-row {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .stock-row:last-child {
+      border-bottom: none;
+    }
+
+    .stock-row:hover {
+      background-color: rgba(245, 245, 247, 0.55);
+    }
+
+    .stock-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stock-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stock-row-brand {
+      margin: 0;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--apple-ink);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-row-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--apple-secondary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-row-pack {
+      color: var(--apple-tertiary);
+      font-size: 11.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .stock-row-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .stock-row-mrp {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--apple-blue);
+      line-height: 1.35;
+    }
+
+    .price-rupee {
+      font-family: var(--font-sans);
+      color: rgba(15, 118, 110, 0.72);
+      font-size: 11px;
+      font-weight: 500;
+      margin-right: 1px;
+    }
+
+    .stock-row-status-low {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      white-space: nowrap;
+    }
+
+    .stock-row-status-out {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: #DC2626;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .stock-row {
+        padding: 15px 20px;
+      }
+
+      .stock-row-brand {
+        font-size: 15px;
+      }
+
+      .stock-row-sub {
+        font-size: 13px;
+      }
+
+      .stock-row-pack {
+        font-size: 12px;
+      }
+
+      .price-rupee {
+        font-size: 11.5px;
+      }
+    }
+
+    .stock-pagination {
+      padding: 4px 6px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #stock-prev-btn {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    #stock-next-btn {
+      grid-column: 2;
+      justify-self: end;
+    }
+
+    .page-btn {
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-blue);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .page-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 32px;
+      padding: 18px 4px 8px;
+      border-top: 1px solid var(--apple-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .footer-page-link {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--apple-tertiary);
+      text-decoration: none;
+      outline: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-page-link:hover {
+      color: var(--apple-ink);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <!-- TOP SEGMENTED TOGGLE (Left: Profile | Right: Medicine Stock) -->
+      <div class="segmented-wrap">
+        <nav class="segmented-control" aria-label="Page View">
+          <a id="nav-btn-profile" href="App1.html" class="segment-btn">
+            <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a id="nav-btn-stock" href="medicine.html" class="segment-btn active" aria-current="page">
+            <svg class="segment-btn-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+            </svg>
+            <span>Medicine Stock</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- MEDICINE STOCK -->
+      <div id="view-stock" class="stock-stack">
+        <div class="stock-search-wrap">
+          <svg class="stock-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="stock-search-input" type="text" oninput="handleStockSearch()"
+            placeholder="Search medicine or salt…" aria-label="Search medicine or salt"
+            class="stock-search-input" />
+          <button id="stock-search-clear" type="button" onclick="clearStockSearch()"
+            class="stock-search-clear hidden" aria-label="Clear search">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <section class="grouped-card" aria-label="Additional Information">
+          <button id="stock-info-toggle" type="button" class="accordion-trigger"
+            aria-expanded="false" aria-controls="stock-info-panel" onclick="toggleStockInfoCard()">
+            <span>Additional Information</span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="stock-info-panel" class="accordion-panel hidden">
+            <div class="list-row">
+              <span class="row-label">Total Stock</span>
+              <span id="stock-info-total" class="row-value row-value-num">0 medicines</span>
+            </div>
+
+            <div class="list-row">
+              <span class="row-label">Stock Updated</span>
+              <span id="display-last-updated" class="row-value">8 Dec 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="stock-list-container" class="grouped-card">
+          <!-- Populated by JavaScript -->
+        </section>
+
+        <div id="stock-empty-msg" class="stock-empty-card hidden">
+          No matching medicines found.
+        </div>
+
+        <div id="stock-pagination" class="stock-pagination">
+          <button id="stock-prev-btn" type="button" onclick="changeStockPage(-1)" class="page-btn hidden">&lsaquo; Previous</button>
+          <button id="stock-next-btn" type="button" onclick="changeStockPage(1)" class="page-btn">Next &rsaquo;</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Pinned at Bottom) -->
+    <footer class="page-footer">
+      <a href="contact.html" class="footer-page-link">Contact</a>
+      <a href="admin.html" class="footer-page-link">Admin</a>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY_PROFILE = 'calibro_admin_profile_v1';
+    const STORAGE_KEY_STOCK = 'calibro_admin_stock_v1';
+
+    const defaultProfileState = {
+      storeName: 'Shree Balaji Medical Store',
+      lastUpdated: '2026-12-08',
+    };
+
+    const defaultStockList = [
+      { brand: 'Dolo 650mg', salt: 'Paracetamol IP 650 mg', pack: '15 Tablets', mrp: '₹33', status: 'In Stock' },
+      { brand: 'Pan-D', salt: 'Pantoprazole 40 mg + Domperidone 30 mg', pack: '15 Capsules', mrp: '₹210', status: 'In Stock' },
+      { brand: 'Augmentin 625 Duo', salt: 'Amoxicillin 500 mg + Clavulanic Acid 125 mg', pack: '10 Tablets', mrp: '₹223', status: 'In Stock' },
+      { brand: 'Telma 40', salt: 'Telmisartan IP 40 mg', pack: '30 Tablets', mrp: '₹360', status: 'In Stock' },
+      { brand: 'Glycomet-GP 2', salt: 'Glimepiride 2 mg + Metformin 500 mg', pack: '15 Tablets', mrp: '₹198', status: 'In Stock' },
+      { brand: 'Allegra 120mg', salt: 'Fexofenadine Hydrochloride 120 mg', pack: '10 Tablets', mrp: '₹228', status: 'In Stock' },
+      { brand: 'Azithral 500', salt: 'Azithromycin IP 500 mg', pack: '5 Tablets', mrp: '₹119.50', status: 'Low Stock' },
+      { brand: 'Shelcal 500', salt: 'Elemental Calcium 500 mg + Vitamin D3', pack: '15 Tablets', mrp: '₹145', status: 'In Stock' },
+      { brand: 'Ecosprin 75', salt: 'Aspirin Gastro-Resistant IP 75 mg', pack: '14 Tablets', mrp: '₹5.50', status: 'In Stock' },
+      { brand: 'Ascoril LS Syrup', salt: 'Levosalbutamol + Ambroxol + Guaiphenesin', pack: '100 ml Bottle', mrp: '₹128', status: 'In Stock' },
+      { brand: 'Montair LC', salt: 'Montelukast 10 mg + Levocetirizine 5 mg', pack: '15 Tablets', mrp: '₹330', status: 'Low Stock' },
+      { brand: 'Volini Gel', salt: 'Diclofenac Diethylamine + Methyl Salicylate', pack: '30 g Tube', mrp: '₹135', status: 'In Stock' },
+      { brand: 'Crocin Advance', salt: 'Paracetamol IP 500 mg', pack: '15 Tablets', mrp: '₹20', status: 'In Stock' },
+      { brand: 'Becosules', salt: 'Vitamin B-Complex + Vitamin C', pack: '20 Capsules', mrp: '₹54', status: 'In Stock' },
+      { brand: 'Atorva 10', salt: 'Atorvastatin IP 10 mg', pack: '15 Tablets', mrp: '₹92', status: 'Low Stock' },
+    ];
+
+    function loadProfileState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROFILE);
+        return raw ? { ...defaultProfileState, ...JSON.parse(raw) } : { ...defaultProfileState };
+      } catch {
+        return { ...defaultProfileState };
+      }
+    }
+
+    function loadStockList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STOCK);
+        return raw ? JSON.parse(raw) : [...defaultStockList];
+      } catch {
+        return [...defaultStockList];
+      }
+    }
+
+    const storeState = loadProfileState();
+    const stockList = loadStockList();
+
+    function toggleStockInfoCard() {
+      const btn = document.getElementById('stock-info-toggle');
+      const panel = document.getElementById('stock-info-panel');
+      if (!btn || !panel) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      panel.classList.toggle('hidden', isExpanded);
+    }
+
+    function parseLocalDate(dateStr) {
+      const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+      const parsed = new Date(dateStr);
+      return Number.isNaN(parsed.getTime())
+        ? null
+        : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    function updateStockInfoCard() {
+      const totalEl = document.getElementById('stock-info-total');
+      const lastUpdatedEl = document.getElementById('display-last-updated');
+
+      if (totalEl) {
+        const totalCount = stockList.length;
+        totalEl.textContent = `${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}`;
+      }
+
+      if (!lastUpdatedEl) return;
+
+      const updatedDate = parseLocalDate(storeState.lastUpdated);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!updatedDate) {
+        lastUpdatedEl.classList.add('row-value-stale');
+        lastUpdatedEl.textContent = 'Medicine stock is not up to date';
+        return;
+      }
+
+      const diffDays = Math.max(0, Math.floor((today - updatedDate) / 86400000));
+      if (diffDays > 7) {
+        lastUpdatedEl.classList.add('row-value-stale');
+        lastUpdatedEl.textContent = 'Medicine stock is not up to date';
+        return;
+      }
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      lastUpdatedEl.classList.remove('row-value-stale');
+      lastUpdatedEl.textContent = `${updatedDate.getDate()} ${MONTHS_SHORT[updatedDate.getMonth()]} ${updatedDate.getFullYear()}`;
+    }
+
+    const STOCK_PAGE_SIZE = 10;
+    let currentStockPage = 1;
+
+    function updateSearchClearVisibility() {
+      const input = document.getElementById('stock-search-input');
+      const clearBtn = document.getElementById('stock-search-clear');
+      if (clearBtn && input) {
+        clearBtn.classList.toggle('hidden', input.value.length === 0);
+      }
+    }
+
+    function handleStockSearch() {
+      currentStockPage = 1;
+      updateSearchClearVisibility();
+      renderStockPage();
+    }
+
+    function clearStockSearch() {
+      const input = document.getElementById('stock-search-input');
+      if (!input) return;
+      input.value = '';
+      handleStockSearch();
+      input.focus();
+    }
+
+    function changeStockPage(delta) {
+      currentStockPage += delta;
+      renderStockPage();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderStockPage() {
+      const input = document.getElementById('stock-search-input');
+      const query = input ? input.value.trim().toLowerCase() : '';
+      const container = document.getElementById('stock-list-container');
+      const emptyMsg = document.getElementById('stock-empty-msg');
+      const pagination = document.getElementById('stock-pagination');
+      const prevBtn = document.getElementById('stock-prev-btn');
+      const nextBtn = document.getElementById('stock-next-btn');
+
+      const statusRank = { 'In Stock': 0, 'Low Stock': 1, 'Out of Stock': 2 };
+      const filtered = stockList
+        .filter((m) => m.brand.toLowerCase().includes(query) || m.salt.toLowerCase().includes(query))
+        .sort((a, b) => (statusRank[a.status] ?? 99) - (statusRank[b.status] ?? 99));
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyMsg.classList.remove('hidden');
+        pagination.classList.add('hidden');
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / STOCK_PAGE_SIZE);
+      if (currentStockPage < 1) currentStockPage = 1;
+      if (currentStockPage > totalPages) currentStockPage = totalPages;
+
+      const startIdx = (currentStockPage - 1) * STOCK_PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + STOCK_PAGE_SIZE);
+
+      container.classList.remove('hidden');
+      emptyMsg.classList.add('hidden');
+      pagination.classList.toggle('hidden', totalPages <= 1);
+
+      prevBtn.classList.toggle('hidden', currentStockPage <= 1);
+      nextBtn.classList.toggle('hidden', currentStockPage >= totalPages);
+
+      container.innerHTML = pageItems
+        .map((med) => {
+          const statusNote =
+            med.status === 'Low Stock'
+              ? '<span class="stock-row-status-low">Low stock</span>'
+              : med.status === 'Out of Stock'
+                ? '<span class="stock-row-status-out">Out of stock</span>'
+                : '';
+          const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
+          const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
+          const packText = String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
+          const packHtml = packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
+          return `
+          <div class="stock-row">
+            <div class="stock-row-main">
+              <div class="stock-row-top">
+                <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
+                ${statusNote}
+              </div>
+              <p class="stock-row-sub">${escapeHtml(med.salt)}</p>
+            </div>
+            <div class="stock-row-meta">
+              ${packHtml}
+              <span class="stock-row-mrp">${priceHtml}</span>
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    document.title = `Medicine Stock — ${storeState.storeName}`;
+    updateStockInfoCard();
+    renderStockPage();
+  </script>
+</body>
+
+</html>
