@@ -27,46 +27,43 @@
         </h1>
 
         <form id="contact-form" class="view-stack" onsubmit="saveContactForm(event)">
-          <div>
-            <p class="section-label">Store Contact Details</p>
-            <section class="grouped-card">
-              <div class="fields-body">
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label for="input-contact-phone" class="field-label">Drug Store Phone No.</label>
-                    <input id="input-contact-phone" type="tel" required class="field-input"
-                      placeholder="+91 98390 42110" />
-                  </div>
-
-                  <div class="field-group">
-                    <label for="input-contact-pharmacist-phone" class="field-label">Pharmacist Phone No.</label>
-                    <input id="input-contact-pharmacist-phone" type="tel" required class="field-input"
-                      placeholder="+91 98390 42111" />
-                  </div>
-                </div>
-
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label for="input-contact-whatsapp" class="field-label">WhatsApp Number</label>
-                    <input id="input-contact-whatsapp" type="tel" required class="field-input"
-                      placeholder="+91 98390 42110" />
-                  </div>
-
-                  <div class="field-group">
-                    <label for="input-contact-instagram" class="field-label">Insta ID</label>
-                    <input id="input-contact-instagram" type="text" class="field-input"
-                      placeholder="@shreebalajimedical" />
-                  </div>
+          <section class="grouped-card">
+            <div class="fields-body">
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="input-contact-phone" class="field-label">Drug Store Phone No.</label>
+                  <input id="input-contact-phone" type="tel" required class="field-input"
+                    placeholder="+91 98390 42110" />
                 </div>
 
                 <div class="field-group">
-                  <label for="input-contact-email" class="field-label">Email</label>
-                  <input id="input-contact-email" type="email" class="field-input"
-                    placeholder="store@example.com" />
+                  <label for="input-contact-pharmacist-phone" class="field-label">Pharmacist Phone No.</label>
+                  <input id="input-contact-pharmacist-phone" type="tel" required class="field-input"
+                    placeholder="+91 98390 42111" />
                 </div>
               </div>
-            </section>
-          </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="input-contact-whatsapp" class="field-label">WhatsApp Number</label>
+                  <input id="input-contact-whatsapp" type="tel" required class="field-input"
+                    placeholder="+91 98390 42110" />
+                </div>
+
+                <div class="field-group">
+                  <label for="input-contact-instagram" class="field-label">Insta ID</label>
+                  <input id="input-contact-instagram" type="text" class="field-input"
+                    placeholder="@shreebalajimedical" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-contact-email" class="field-label">Email</label>
+                <input id="input-contact-email" type="email" class="field-input"
+                  placeholder="store@example.com" />
+              </div>
+            </div>
+          </section>
 
           <div class="btn-row">
             <button id="contact-reset-btn" type="button" onclick="populateContactForm()"
