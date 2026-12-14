@@ -391,6 +391,19 @@
       box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
     }
 
+    .apple-switch-teal input:checked + .apple-switch-track {
+      background-color: var(--teal-primary);
+    }
+
+    .apple-switch-teal input:focus-visible + .apple-switch-track {
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+    }
+
+    .info-list-row-toggle {
+      cursor: pointer;
+      user-select: none;
+    }
+
     .stock-empty-card {
       padding: 36px 20px;
       text-align: center;
@@ -796,6 +809,16 @@
                 </svg>
               </span>
             </button>
+            <label class="info-list-row info-list-row-toggle" for="admin-toggle-tablets">
+              <span class="info-row-label">Show Tablets</span>
+              <span class="info-row-action">
+                <span class="apple-switch apple-switch-teal">
+                  <input id="admin-toggle-tablets" type="checkbox" checked onchange="toggleShowTablets(this.checked)" />
+                  <span class="apple-switch-track" aria-hidden="true"></span>
+                </span>
+                <span class="info-row-chevron-spacer" aria-hidden="true"></span>
+              </span>
+            </label>
             <div class="info-list-row info-list-row-meta">
               <span class="info-row-label">Stock Updated</span>
               <span class="info-row-action">
@@ -1049,6 +1072,8 @@
 
     function renderDeletedRow(med, index) {
       const isOpen = expandedDeletedIndex === index;
+      const showTablets = profileState.showTablets !== false;
+      const packHtml = showTablets ? `<span class="stock-admin-pack">${escapeHtml(shortPackText(med.pack))}</span>` : '';
       return `
           <div class="deleted-item${isOpen ? ' is-open' : ''}">
             <div class="stock-admin-row deleted-row is-clickable" role="button" tabindex="0" aria-expanded="${isOpen}"
@@ -1062,7 +1087,7 @@
               </div>
               <div class="stock-item-figures">
                 <span class="stock-admin-price">${renderPriceHtml(med.mrp)}</span>
-                <span class="stock-admin-pack">${escapeHtml(shortPackText(med.pack))}</span>
+                ${packHtml}
               </div>
               <div class="deleted-action-group">
                 <button type="button" onclick="event.stopPropagation(); restoreDeletedStockItem(${index})" class="deleted-pill-restore">Restore</button>
@@ -1100,11 +1125,23 @@
       selectStockFilter(filter);
     }
 
+    function toggleShowTablets(isShown) {
+      profileState = { ...profileState, showTablets: Boolean(isShown) };
+      persistProfile(profileState);
+      renderAdminStockList();
+      showToast(isShown ? 'Tablets shown' : 'Tablets hidden');
+    }
+
     function updateAdminInfoCard() {
       const totalEl = document.getElementById('admin-info-total');
       const lowEl = document.getElementById('admin-info-low');
       const deletedEl = document.getElementById('admin-info-deleted');
+      const tabletsToggleEl = document.getElementById('admin-toggle-tablets');
       const updatedEl = document.getElementById('admin-info-updated');
+
+      if (tabletsToggleEl) {
+        tabletsToggleEl.checked = profileState.showTablets !== false;
+      }
 
       if (totalEl) {
         const totalCount = stockState.length;
@@ -1161,6 +1198,8 @@
       const renderDisplayRow = (med, index) => {
         const isLow = med.status === 'Low Stock';
         const lowPill = isLow && currentStockFilter !== 'low' ? '<span class="low-stock-pill">Low</span>' : '';
+        const showTablets = profileState.showTablets !== false;
+        const packHtml = showTablets ? ` <span class="stock-row-pack">${escapeHtml(shortPackText(med.pack))}</span>` : '';
 
         return `
         <div class="stock-admin-row is-clickable${isLow ? ' is-low-stock' : ''}" onclick="startEditStock(${index})">
@@ -1169,7 +1208,7 @@
               <p class="stock-admin-brand" title="${escapeHtml(med.brand)}">${escapeHtml(med.brand)}</p>
               ${lowPill}
             </div>
-            <p class="stock-item-sub">${escapeHtml(med.salt)} <span class="stock-row-pack">${escapeHtml(shortPackText(med.pack))}</span></p>
+            <p class="stock-item-sub">${escapeHtml(med.salt)}${packHtml}</p>
           </div>
           <div class="stock-row-right">
             <span class="stock-admin-price">${renderPriceHtml(med.mrp)}</span>

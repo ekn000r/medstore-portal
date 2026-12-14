@@ -37,6 +37,7 @@ const defaultProfile = {
   pharmacistReg: 'UPSPC-84921',
   pharmacistPhotoDataUrl: null,
   lastUpdated: '2026-12-08',
+  showTablets: true,
 };
 
 function extractPublicUserId(value) {

@@ -1486,6 +1486,7 @@
       pharmacistReg: 'UPSPC-84921',
       pharmacistPhotoDataUrl: null,
       lastUpdated: '2026-12-08',
+      showTablets: true,
     };
 
     function formatPublicLink(value) {
@@ -1758,11 +1759,14 @@
                 : '';
           const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
           const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
+          const showTablets = storeState.showTablets !== false;
+          const packText = showTablets ? String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim() : '';
+          const packHtml = packText ? ` <span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
           return `
           <div class="stock-row">
             <div class="stock-row-main">
               <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
-              <p class="stock-row-sub">${escapeHtml(med.salt)} <span class="stock-row-pack">${escapeHtml(String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim())}</span></p>
+              <p class="stock-row-sub">${escapeHtml(med.salt)}${packHtml}</p>
             </div>
             <div class="stock-row-meta">
               <span class="stock-row-mrp">${priceHtml}</span>

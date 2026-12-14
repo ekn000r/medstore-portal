@@ -25,20 +25,6 @@
       color: var(--teal-primary);
       flex-shrink: 0;
     }
-
-    .menu-row-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .menu-row-count {
-      font-size: 13px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--apple-tertiary);
-    }
   </style>
 </head>
 
@@ -80,13 +66,10 @@
               </svg>
               <span>Manage Stock</span>
             </span>
-            <span class="menu-row-right">
-              <span id="admin-menu-stock-count" class="menu-row-count"></span>
-              <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </span>
+            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </a>
         </section>
 
@@ -124,14 +107,6 @@
       </div>
     </main>
   </div>
-
-  <script src="admin-shared.js"></script>
-  <script>
-    const stockCountEl = document.getElementById('admin-menu-stock-count');
-    if (stockCountEl) {
-      stockCountEl.textContent = String(loadStockState().length);
-    }
-  </script>
 </body>
 
 </html>
