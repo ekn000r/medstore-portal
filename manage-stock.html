@@ -241,45 +241,6 @@
       margin-right: 1px;
     }
 
-    .stock-row-actions-drawer {
-      padding: 0 16px 12px;
-      background-color: rgba(245, 245, 247, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .stock-v2-edit-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 16px;
-      border: none;
-      border-radius: 9999px;
-      background-color: rgba(15, 118, 110, 0.1);
-      color: var(--teal-primary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .stock-v2-edit-btn:hover {
-      background-color: rgba(15, 118, 110, 0.17);
-    }
-
-    .stock-v2-edit-btn:active {
-      transform: scale(0.97);
-    }
-
-    .stock-v2-edit-btn:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
-    }
-
     @media (min-width: 640px) {
       .stock-admin-row {
         padding: 15px 20px;
@@ -296,10 +257,6 @@
 
       .stock-item-figures {
         min-width: 84px;
-      }
-
-      .stock-row-actions-drawer {
-        padding: 0 20px 14px;
       }
     }
 
@@ -832,7 +789,6 @@
     let stockState = loadStockState();
     let deletedStockState = loadDeletedStockState();
     let editingStockIndex = null;
-    let expandedStockIndex = null;
     let currentStockFilter = 'all';
 
     function parseLocalDate(dateStr) {
@@ -877,7 +833,6 @@
       const nextFilter = filter === 'low' || filter === 'deleted' ? filter : 'all';
       currentStockFilter = nextFilter;
       editingStockIndex = null;
-      expandedStockIndex = null;
       expandedDeletedIndex = null;
 
       renderAdminStockList();
@@ -885,7 +840,6 @@
 
     function openAddStockForm() {
       editingStockIndex = null;
-      expandedStockIndex = null;
       document.getElementById('add-stock-card').classList.remove('hidden');
       document.getElementById('add-stock-toggle-btn').classList.add('hidden');
       renderAdminStockList();
@@ -961,7 +915,6 @@
 
     function startEditStock(index) {
       closeAddStockForm();
-      expandedStockIndex = null;
       editingStockIndex = index;
       renderAdminStockList();
       const brandInput = document.getElementById(`edit-stock-brand-${index}`);
@@ -1138,16 +1091,11 @@
       }
     }
 
-    function toggleStockRowActions(index) {
-      expandedStockIndex = expandedStockIndex === index ? null : index;
-      renderAdminStockList();
-    }
-
     function handleStockRowKey(event, index) {
       if (event.target !== event.currentTarget) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        toggleStockRowActions(index);
+        startEditStock(index);
       }
     }
 
@@ -1182,16 +1130,15 @@
 
       const renderDisplayRow = (med, index) => {
         const isLow = med.status === 'Low Stock';
-        const isOpen = expandedStockIndex === index;
         const lowPill = isLow && currentStockFilter !== 'low' ? '<span class="low-stock-pill">Low</span>' : '';
         const packText = shortPackText(med.pack);
         const packHtml = packText ? `<span class="stock-admin-pack">${escapeHtml(packText)}</span>` : '';
 
         return `
-        <div class="stock-item-v2${isOpen ? ' is-open' : ''}">
+        <div class="stock-item-v2">
           <div class="stock-admin-row is-clickable${isLow ? ' is-low-stock' : ''}" role="button" tabindex="0"
-            aria-expanded="${isOpen}" aria-label="${escapeHtml(med.brand)} — tap for Edit option"
-            onclick="toggleStockRowActions(${index})" onkeydown="handleStockRowKey(event, ${index})">
+            aria-label="Edit ${escapeHtml(med.brand)}"
+            onclick="startEditStock(${index})" onkeydown="handleStockRowKey(event, ${index})">
             <div class="stock-item-main">
               <div class="stock-item-top">
                 <p class="stock-admin-brand" title="${escapeHtml(med.brand)}">${escapeHtml(med.brand)}</p>
@@ -1204,11 +1151,6 @@
               <span class="stock-admin-price">${renderPriceHtml(med.mrp)}</span>
             </div>
           </div>
-          ${isOpen ? `
-          <div class="stock-row-actions-drawer">
-            <button type="button" class="stock-v2-edit-btn" aria-label="Edit ${escapeHtml(med.brand)}"
-              onclick="event.stopPropagation(); startEditStock(${index})">Edit</button>
-          </div>` : ''}
         </div>
       `;
       };
