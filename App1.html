@@ -14,7 +14,7 @@
 
   <style>
     :root {
-      --apple-bg: #F5F5F7;
+      --apple-bg: #F1F5F4;
       --apple-surface: #FFFFFF;
       --apple-ink: #1D1D1F;
       --apple-secondary: #6E6E73;
@@ -107,10 +107,10 @@
     }
 
     .segment-btn.active {
-      background-color: var(--apple-surface);
-      color: var(--apple-ink);
+      background-color: var(--apple-blue);
+      color: #FFFFFF;
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.24);
     }
 
     /* Medicine Stock Page (Minimal Grouped List — Matches Profile) */
@@ -182,7 +182,7 @@
     }
 
     .stock-search-wrap:focus-within .stock-search-icon {
-      color: var(--apple-secondary);
+      color: var(--apple-blue);
     }
 
     .stock-search-input {
@@ -249,6 +249,8 @@
 
     .row-value-num {
       font-variant-numeric: tabular-nums;
+      color: var(--apple-blue);
+      font-weight: 600;
     }
 
     .row-value-stale {
@@ -287,13 +289,21 @@
     .stock-row-main {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
       flex: 1;
     }
 
+    .stock-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .stock-row-brand {
       margin: 0;
+      min-width: 0;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.015em;
@@ -306,16 +316,16 @@
       margin: 0;
       font-size: 12px;
       color: var(--apple-secondary);
-      line-height: 1.4;
+      line-height: 1.35;
       overflow-wrap: anywhere;
     }
 
     .stock-row-pack {
-      display: inline-block;
       color: var(--apple-tertiary);
-      opacity: 0.72;
-      font-size: 11px;
-      font-weight: 400;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
       white-space: nowrap;
     }
 
@@ -323,8 +333,10 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      justify-content: center;
+      gap: 4px;
       flex-shrink: 0;
+      text-align: right;
     }
 
     .stock-row-mrp {
@@ -345,15 +357,19 @@
     }
 
     .stock-row-status-low {
+      flex-shrink: 0;
       font-size: 11px;
       font-weight: 500;
-      color: #B45309;
+      color: var(--apple-blue);
+      white-space: nowrap;
     }
 
     .stock-row-status-out {
+      flex-shrink: 0;
       font-size: 11px;
       font-weight: 500;
       color: #DC2626;
+      white-space: nowrap;
     }
 
     @media (min-width: 640px) {
@@ -369,7 +385,10 @@
         font-size: 13px;
       }
 
-      .stock-row-pack,
+      .stock-row-pack {
+        font-size: 12px;
+      }
+
       .price-rupee {
         font-size: 11.5px;
       }
@@ -453,6 +472,23 @@
       font-weight: 600;
     }
 
+    .row-value-valid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--apple-blue);
+      font-weight: 600;
+    }
+
+    .row-value-valid::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #0D9488;
+      flex-shrink: 0;
+    }
+
     .row-value-mono {
       font-family: var(--font-mono);
       font-size: 13px;
@@ -512,6 +548,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.07), rgba(13, 148, 136, 0.025));
       border-bottom: 1px solid var(--apple-hairline);
     }
 
@@ -519,8 +556,8 @@
       width: 64px;
       height: 64px;
       border-radius: 9999px;
-      background-color: #F5F5F7;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #F1F5F4;
+      border: 2px solid rgba(15, 118, 110, 0.28);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
@@ -552,7 +589,8 @@
     .profile-role {
       margin: 3px 0 0;
       font-size: 13px;
-      color: var(--apple-secondary);
+      font-weight: 500;
+      color: var(--apple-blue);
     }
 
     /* Footer */
@@ -940,9 +978,9 @@
             <img id="display-pharmacist-img" alt="Appointed Registered Pharmacist" class="hidden" />
             <svg id="display-pharmacist-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img"
               aria-label="Portrait of Pharmacist Amit Verma">
-              <rect width="160" height="160" fill="#F5F5F7" />
+              <rect width="160" height="160" fill="#F1F5F4" />
               <path d="M66 86 L66 110 L94 110 L94 86 Z" fill="#C6865C" />
-              <path d="M46 114 L80 150 L114 114 L96 104 L64 104 Z" fill="#1D4ED8" />
+              <path d="M46 114 L80 150 L114 114 L96 104 L64 104 Z" fill="#0F766E" />
               <path d="M24 160 C26 126 44 110 64 104 L80 142 L96 104 C116 110 134 126 136 160 Z" fill="#FFFFFF"
                 stroke="#E5E5EA" stroke-width="2" />
               <path d="M64 104 L55 128 L68 134 L80 142 Z" fill="#FAFAFC" stroke="#E5E5EA" stroke-width="1.5" />
@@ -994,7 +1032,7 @@
 
         <div class="list-row">
           <span class="row-label">Valid Till</span>
-          <span id="display-valid-till" class="row-value">31 Dec 2029</span>
+          <span id="display-valid-till" class="row-value row-value-valid">31 Dec 2029</span>
         </div>
 
         <div class="list-row">
@@ -1486,7 +1524,6 @@
       pharmacistReg: 'UPSPC-84921',
       pharmacistPhotoDataUrl: null,
       lastUpdated: '2026-12-08',
-      showTablets: true,
     };
 
     function formatPublicLink(value) {
@@ -1759,18 +1796,20 @@
                 : '';
           const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
           const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
-          const showTablets = storeState.showTablets !== false;
-          const packText = showTablets ? String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim() : '';
-          const packHtml = packText ? ` <span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
+          const packText = String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
+          const packHtml = packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
           return `
           <div class="stock-row">
             <div class="stock-row-main">
-              <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
-              <p class="stock-row-sub">${escapeHtml(med.salt)}${packHtml}</p>
+              <div class="stock-row-top">
+                <p class="stock-row-brand">${escapeHtml(med.brand)}</p>
+                ${statusNote}
+              </div>
+              <p class="stock-row-sub">${escapeHtml(med.salt)}</p>
             </div>
             <div class="stock-row-meta">
+              ${packHtml}
               <span class="stock-row-mrp">${priceHtml}</span>
-              ${statusNote}
             </div>
           </div>
         `;

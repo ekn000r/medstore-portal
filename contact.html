@@ -13,7 +13,7 @@
 
   <style>
     :root {
-      --apple-bg: #F5F5F7;
+      --apple-bg: #F1F5F4;
       --apple-surface: #FFFFFF;
       --apple-ink: #1D1D1F;
       --apple-secondary: #6E6E73;
@@ -79,53 +79,44 @@
       gap: 20px;
     }
 
-    /* Top Back Link + Page Header */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--apple-blue);
-      text-decoration: none;
-      transition: opacity 0.15s ease;
-    }
-
-    .back-link:hover {
-      opacity: 0.78;
-    }
-
-    .back-link svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .contact-hero {
-      padding: 0 4px;
-      margin-bottom: 2px;
-    }
-
+    /* Page Header */
     .page-title {
-      margin: 0;
-      font-size: 24px;
+      margin: 0 4px;
+      font-size: 22px;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--apple-ink);
     }
 
-    .page-subtitle {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--apple-secondary);
-      line-height: 1.45;
+    .page-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .page-back-link:hover {
+      opacity: 0.7;
+    }
+
+    .page-back-link:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+    }
+
+    .page-back-link svg {
+      width: 19px;
+      height: 19px;
+      margin-left: -4px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .page-back-link:hover svg {
+      transform: translateX(-2px);
     }
 
     .section-label {
@@ -169,7 +160,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background-color: var(--apple-bg);
+      background-color: rgba(15, 118, 110, 0.1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -182,12 +173,13 @@
     }
 
     .quick-action-icon.whatsapp {
-      color: #25D366;
-      background-color: rgba(37, 211, 102, 0.1);
+      color: #15803D;
+      background-color: rgba(21, 128, 61, 0.1);
     }
 
     .quick-action-icon.instagram {
-      color: var(--apple-ink);
+      color: #9D174D;
+      background-color: rgba(157, 23, 77, 0.08);
     }
 
     .quick-action-label {
@@ -339,15 +331,15 @@
 <body>
   <div class="page-shell">
     <main>
-      <div class="top-bar">
-        
-      </div>
-
       <div class="card-stack">
-        <div class="contact-hero">
-          <h1 class="page-title">Contact</h1>
-          <p id="contact-store-subtitle" class="page-subtitle">Shree Balaji Medical Store</p>
-        </div>
+        <h1 class="page-title">
+          <a href="App1.html" class="page-back-link" title="Back to Store">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Contact</span>
+          </a>
+        </h1>
 
         <!-- Quick Actions -->
         <div class="quick-actions" aria-label="Quick Contact Actions">
@@ -364,9 +356,11 @@
           <a id="action-whatsapp" href="https://wa.me/919839042110" target="_blank" rel="noopener noreferrer"
             class="quick-action-card">
             <span class="quick-action-icon whatsapp" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                viewBox="0 0 24 24">
+                <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 7.9 19.7L3 20z" />
                 <path
-                  d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.484.234.563.359.078.125.078.734-.172 1.438z" />
+                  d="M9.5 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.8 1.6.9.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5 0 .6-.4 1.3-1 1.6-.5.3-1.2.3-2 .1-1.3-.3-2.9-1.2-4.3-2.6-1.4-1.4-2.3-3-2.6-4.3-.2-.8-.2-1.5.2-2z" />
               </svg>
             </span>
             <span class="quick-action-label">WhatsApp</span>
@@ -487,7 +481,6 @@
       const igHandle = (data.instagram || '').replace(/^@/, '').trim();
 
       document.title = `Contact — ${data.storeName}`;
-      document.getElementById('contact-store-subtitle').textContent = data.storeName;
 
       const phoneEl = document.getElementById('contact-phone');
       phoneEl.textContent = data.phone;
