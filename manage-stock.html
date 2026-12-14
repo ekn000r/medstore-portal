@@ -398,101 +398,162 @@
       color: var(--apple-tertiary);
     }
 
-    /* Stock Summary & Filter Strip */
-    .stock-summary-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .stock-summary-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (min-width: 640px) {
-      .stock-summary-strip {
-        gap: 10px;
-      }
-    }
-
-    .stock-summary-tile {
+    /* Additional Info Collapsible Card */
+    .accordion-trigger {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--apple-hairline);
-      background-color: var(--apple-surface);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .stock-summary-tile:hover {
-      border-color: rgba(0, 0, 0, 0.14);
-    }
-
-    .stock-summary-tile:focus-visible {
-      outline: none;
-      border-color: var(--teal-primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
-    }
-
-    .stock-summary-tile.is-active {
-      border-color: rgba(15, 118, 110, 0.45);
-      background-color: rgba(15, 118, 110, 0.05);
-      box-shadow: 0 1px 4px rgba(15, 118, 110, 0.08);
-    }
-
-    .summary-tile-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--apple-secondary);
-      line-height: 1.3;
-    }
-
-    .stock-summary-tile.is-active .summary-tile-label {
-      color: var(--teal-primary);
-      font-weight: 600;
-    }
-
-    .summary-tile-value {
-      font-size: 18px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      color: var(--apple-ink);
-      line-height: 1.25;
-    }
-
-    .summary-tile-value.is-amber {
-      color: #B45309;
-    }
-
-    .stock-updated-meta {
-      margin: 0;
-      padding: 0 4px;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 12px;
-      color: var(--apple-tertiary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
     }
 
-    .stock-updated-meta-val {
+    .accordion-trigger:hover {
+      background-color: rgba(245, 245, 247, 0.65);
+    }
+
+    .accordion-trigger:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.26);
+    }
+
+    .accordion-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      border-top: 1px solid var(--apple-hairline);
+    }
+
+    .info-list-row {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .info-list-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-list-row-btn {
+      width: 100%;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .info-list-row-btn:hover {
+      background-color: rgba(245, 245, 247, 0.75);
+    }
+
+    .info-list-row-btn:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.26);
+    }
+
+    .info-row-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-row-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .info-list-row-btn:hover .info-row-chevron {
+      color: var(--teal-primary);
+      transform: translateX(2px);
+    }
+
+    .info-row-chevron-spacer {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .info-list-row-meta {
+      background-color: #FAFAFC;
+      padding: 13px 16px;
+    }
+
+    .info-list-row-meta .info-row-label,
+    .info-list-row-meta .info-row-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .info-list-row-meta .info-row-value {
+      color: var(--apple-secondary);
+    }
+
+    .info-list-row-meta .info-row-value.is-stale {
+      color: #B45309;
+    }
+
+    .info-row-label {
+      font-size: 14px;
       font-weight: 500;
       color: var(--apple-secondary);
     }
 
-    .stock-updated-meta-val.is-stale {
+    .info-row-value {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-ink);
+      text-align: right;
+    }
+
+    .info-row-value.is-amber {
       color: #B45309;
+    }
+
+    .info-row-value.is-stale {
+      color: #B45309;
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .accordion-trigger,
+      .info-list-row {
+        padding: 16px 20px;
+      }
+
+      .info-list-row-meta {
+        padding: 13px 20px;
+      }
     }
 
     .in-stock-section {
@@ -693,30 +754,57 @@
           </form>
         </section>
 
-        <!-- Stock Summary & Filter Strip -->
-        <div class="stock-summary-wrap">
-          <div class="stock-summary-strip" role="tablist" aria-label="Stock filter">
-            <button id="stock-tab-all" type="button" role="tab" aria-selected="true"
-              class="stock-summary-tile is-active" onclick="selectStockFilter('all')">
-              <span class="summary-tile-label">All Stock</span>
-              <span id="admin-info-total" class="summary-tile-value">0</span>
+        <!-- Additional Information Collapsible Card -->
+        <section class="grouped-card" aria-label="Additional Information">
+          <button id="admin-info-toggle" type="button" class="accordion-trigger"
+            aria-expanded="false" aria-controls="admin-info-panel" onclick="toggleAdminInfoCard()">
+            <span>Additional Information</span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="admin-info-panel" class="accordion-panel hidden">
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('all')">
+              <span class="info-row-label">Total Stock</span>
+              <span class="info-row-action">
+                <span id="admin-info-total" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </button>
-            <button id="stock-tab-low" type="button" role="tab" aria-selected="false"
-              class="stock-summary-tile" onclick="selectStockFilter('low')">
-              <span class="summary-tile-label">Low Stock</span>
-              <span id="admin-info-low" class="summary-tile-value">0</span>
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('low')">
+              <span class="info-row-label">Total Low Stock</span>
+              <span class="info-row-action">
+                <span id="admin-info-low" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </button>
-            <button id="stock-tab-deleted" type="button" role="tab" aria-selected="false"
-              class="stock-summary-tile" onclick="selectStockFilter('deleted')">
-              <span class="summary-tile-label">Deleted</span>
-              <span id="admin-info-deleted" class="summary-tile-value">0</span>
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('deleted')">
+              <span class="info-row-label">Total Deleted</span>
+              <span class="info-row-action">
+                <span id="admin-info-deleted" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </button>
+            <div class="info-list-row info-list-row-meta">
+              <span class="info-row-label">Stock Updated</span>
+              <span class="info-row-action">
+                <span id="admin-info-updated" class="info-row-value">8 Dec 2026</span>
+                <span class="info-row-chevron-spacer" aria-hidden="true"></span>
+              </span>
+            </div>
           </div>
-          <p class="stock-updated-meta">
-            <span>Stock Updated</span>
-            <span id="admin-info-updated" class="stock-updated-meta-val">8 Dec 2026</span>
-          </p>
-        </div>
+        </section>
 
         <div class="in-stock-section">
           <div id="admin-stock-list" class="view-stack">
@@ -784,14 +872,6 @@
       currentStockFilter = nextFilter;
       editingStockIndex = null;
       expandedDeletedIndex = null;
-
-      ['all', 'low', 'deleted'].forEach((key) => {
-        const tab = document.getElementById(`stock-tab-${key}`);
-        if (!tab) return;
-        const isActive = key === nextFilter;
-        tab.classList.toggle('is-active', isActive);
-        tab.setAttribute('aria-selected', String(isActive));
-      });
 
       renderAdminStockList();
     }
@@ -1000,6 +1080,26 @@
         `;
     }
 
+    function setAdminInfoOpen(isOpen) {
+      const btn = document.getElementById('admin-info-toggle');
+      const panel = document.getElementById('admin-info-panel');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', String(isOpen));
+      panel.classList.toggle('hidden', !isOpen);
+    }
+
+    function toggleAdminInfoCard() {
+      const btn = document.getElementById('admin-info-toggle');
+      if (!btn) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      setAdminInfoOpen(!isExpanded);
+    }
+
+    function openFilterFromInfo(filter) {
+      setAdminInfoOpen(false);
+      selectStockFilter(filter);
+    }
+
     function updateAdminInfoCard() {
       const totalEl = document.getElementById('admin-info-total');
       const lowEl = document.getElementById('admin-info-low');
@@ -1007,17 +1107,19 @@
       const updatedEl = document.getElementById('admin-info-updated');
 
       if (totalEl) {
-        totalEl.textContent = String(stockState.length);
+        const totalCount = stockState.length;
+        totalEl.textContent = `${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}`;
       }
 
       if (lowEl) {
         const lowCount = stockState.filter((m) => m.status === 'Low Stock').length;
-        lowEl.textContent = String(lowCount);
+        lowEl.textContent = `${lowCount} ${lowCount === 1 ? 'medicine' : 'medicines'}`;
         lowEl.classList.toggle('is-amber', lowCount > 0);
       }
 
       if (deletedEl) {
-        deletedEl.textContent = String(deletedStockState.length);
+        const deletedCount = deletedStockState.length;
+        deletedEl.textContent = `${deletedCount} ${deletedCount === 1 ? 'medicine' : 'medicines'}`;
       }
 
       if (updatedEl) {

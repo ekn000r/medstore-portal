@@ -11,6 +11,35 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="admin-shared.css" />
+  <style>
+    .menu-row-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-row-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--teal-primary);
+      flex-shrink: 0;
+    }
+
+    .menu-row-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .menu-row-count {
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-tertiary);
+    }
+  </style>
 </head>
 
 <body>
@@ -28,31 +57,66 @@
 
         <section class="grouped-card" aria-label="Manage">
           <a href="manage-license.html" class="menu-row">
-            <span>Manage License</span>
-            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <span class="menu-row-left">
+              <svg class="menu-row-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h6m-6 4h4m5-10.5V19a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h7.5L18 7.5z" />
+              </svg>
+              <span>Manage License</span>
+            </span>
+            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </a>
 
           <a href="manage-stock.html" class="menu-row">
-            <span>Manage Stock</span>
-            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
+            <span class="menu-row-left">
+              <svg class="menu-row-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" />
+              </svg>
+              <span>Manage Stock</span>
+            </span>
+            <span class="menu-row-right">
+              <span id="admin-menu-stock-count" class="menu-row-count"></span>
+              <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
           </a>
         </section>
 
         <section class="grouped-card" aria-label="Store Tools">
           <a href="manage-contact.html" class="menu-row">
-            <span>Contact Page</span>
-            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <span class="menu-row-left">
+              <svg class="menu-row-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>Contact Page</span>
+            </span>
+            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </a>
 
           <a href="download-qr.html" class="menu-row">
-            <span>Download QR</span>
-            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <span class="menu-row-left">
+              <svg class="menu-row-icon" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 4h5v5H4V4zm11 0h5v5h-5V4zM4 15h5v5H4v-5zm11 2h2m3-2v2m-5 3h5v-3" />
+              </svg>
+              <span>Download QR</span>
+            </span>
+            <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </a>
@@ -60,6 +124,14 @@
       </div>
     </main>
   </div>
+
+  <script src="admin-shared.js"></script>
+  <script>
+    const stockCountEl = document.getElementById('admin-menu-stock-count');
+    if (stockCountEl) {
+      stockCountEl.textContent = String(loadStockState().length);
+    }
+  </script>
 </body>
 
 </html>
