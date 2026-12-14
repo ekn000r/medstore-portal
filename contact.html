@@ -342,6 +342,16 @@
             <span class="quick-action-label">Call</span>
           </a>
 
+          <a id="action-email" href="mailto:" class="quick-action-card hidden">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+              </svg>
+            </span>
+            <span class="quick-action-label">Email</span>
+          </a>
+
           <a id="action-instagram" href="https://instagram.com/shreebalajimedical" target="_blank"
             rel="noopener noreferrer" class="quick-action-card">
             <span class="quick-action-icon" aria-hidden="true">
@@ -382,6 +392,11 @@
               <span class="row-label">Insta ID</span>
               <a id="contact-instagram" href="https://instagram.com/shreebalajimedical" target="_blank"
                 rel="noopener noreferrer" class="row-link">@shreebalajimedical</a>
+            </div>
+
+            <div id="contact-email-row" class="list-row hidden">
+              <span class="row-label">Email</span>
+              <a id="contact-email" href="mailto:" class="row-link"></a>
             </div>
           </section>
         </div>
@@ -432,6 +447,7 @@
       pharmacistPhone: '+91 98390 42111',
       whatsapp: '+91 98390 42110',
       instagram: '@shreebalajimedical',
+      email: '',
     };
 
     function loadContactState() {
@@ -455,6 +471,7 @@
       const pharmacistClean = (data.pharmacistPhone || '').replace(/\s+/g, '');
       const waDigits = (data.whatsapp || '').replace(/\D/g, '');
       const igHandle = (data.instagram || '').replace(/^@/, '').trim();
+      const emailVal = (data.email || '').trim();
 
       document.title = `Contact — ${data.storeName}`;
 
@@ -489,6 +506,21 @@
       } else {
         igRow.classList.add('hidden');
         igAction.classList.add('hidden');
+      }
+
+      const emailRow = document.getElementById('contact-email-row');
+      const emailLink = document.getElementById('contact-email');
+      const emailAction = document.getElementById('action-email');
+      if (emailVal) {
+        const mailHref = `mailto:${emailVal}`;
+        emailRow.classList.remove('hidden');
+        emailAction.classList.remove('hidden');
+        emailLink.textContent = emailVal;
+        emailLink.href = mailHref;
+        emailAction.href = mailHref;
+      } else {
+        emailRow.classList.add('hidden');
+        emailAction.classList.add('hidden');
       }
 
       document.getElementById('contact-address').textContent = data.address;

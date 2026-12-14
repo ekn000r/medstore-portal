@@ -58,6 +58,12 @@
                       placeholder="@shreebalajimedical" />
                   </div>
                 </div>
+
+                <div class="field-group">
+                  <label for="input-contact-email" class="field-label">Email</label>
+                  <input id="input-contact-email" type="email" class="field-input"
+                    placeholder="store@example.com" />
+                </div>
               </div>
             </section>
           </div>
@@ -87,7 +93,8 @@
         document.getElementById('input-contact-phone').value !== (profileState.phone || '') ||
         document.getElementById('input-contact-pharmacist-phone').value !== (profileState.pharmacistPhone || '') ||
         document.getElementById('input-contact-whatsapp').value !== (profileState.whatsapp || '') ||
-        document.getElementById('input-contact-instagram').value !== (profileState.instagram || '')
+        document.getElementById('input-contact-instagram').value !== (profileState.instagram || '') ||
+        document.getElementById('input-contact-email').value !== (profileState.email || '')
       );
     }
 
@@ -101,6 +108,7 @@
       document.getElementById('input-contact-pharmacist-phone').value = profileState.pharmacistPhone || '';
       document.getElementById('input-contact-whatsapp').value = profileState.whatsapp || '';
       document.getElementById('input-contact-instagram').value = profileState.instagram || '';
+      document.getElementById('input-contact-email').value = profileState.email || '';
       updateContactResetVisibility();
     }
 
@@ -112,6 +120,7 @@
         pharmacistPhone: document.getElementById('input-contact-pharmacist-phone').value.trim(),
         whatsapp: document.getElementById('input-contact-whatsapp').value.trim(),
         instagram: document.getElementById('input-contact-instagram').value.trim(),
+        email: document.getElementById('input-contact-email').value.trim(),
       };
       persistProfile(profileState);
       populateContactForm();

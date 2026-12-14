@@ -32,6 +32,7 @@ const defaultProfile = {
   pharmacistPhone: '+91 98390 42111',
   whatsapp: '+91 98390 42110',
   instagram: '@shreebalajimedical',
+  email: '',
   pharmacistName: 'Amit Verma',
   pharmacistQual: 'D.Pharm',
   pharmacistReg: 'UPSPC-84921',
