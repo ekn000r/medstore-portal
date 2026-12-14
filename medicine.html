@@ -90,7 +90,7 @@
       width: 100%;
       max-width: 324px;
       border-radius: 12px;
-      background-color: rgba(15, 118, 110, 0.09);
+      background-color: rgba(15, 118, 110, 0.62);
     }
 
     .segment-btn {
@@ -105,7 +105,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
-      color: var(--apple-secondary);
+      color: #FFFFFF;
       text-decoration: none;
       white-space: nowrap;
       cursor: pointer;
@@ -662,6 +662,14 @@
                 <span class="apple-switch-track" aria-hidden="true"></span>
               </span>
             </label>
+
+            <label class="list-row list-row-toggle" for="stock-pack-toggle">
+              <span class="row-label">Show Tablets</span>
+              <span class="apple-switch">
+                <input id="stock-pack-toggle" type="checkbox" checked onchange="togglePackInfo(this.checked)" />
+                <span class="apple-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
           </div>
         </section>
 
@@ -791,9 +799,15 @@
     let currentStockPage = 1;
     let expandedStockIndex = null;
     let showMgNumbers = true;
+    let showPackInfo = true;
 
     function toggleMgNumbers(isVisible) {
       showMgNumbers = Boolean(isVisible);
+      renderStockPage();
+    }
+
+    function togglePackInfo(isVisible) {
+      showPackInfo = Boolean(isVisible);
       renderStockPage();
     }
 
@@ -927,7 +941,7 @@
           const cleanAmount = String(med.mrp || '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
           const priceHtml = cleanAmount ? `<span class="price-rupee">₹</span>${escapeHtml(cleanAmount)}` : '';
           const packText = String(med.pack || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
-          const packHtml = packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
+          const packHtml = showPackInfo && packText ? `<span class="stock-row-pack">${escapeHtml(packText)}</span>` : '';
           const saltText = formatSaltText(med.salt);
           return `
           <div class="stock-row${isExpanded ? ' is-expanded' : ''}" data-stock-index="${itemIndex}"
