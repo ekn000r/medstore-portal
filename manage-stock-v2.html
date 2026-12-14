@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Stock v2 — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin-shared.css" />
+  <style>
+    .pack-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pack-number-input {
+      padding-right: 118px;
+    }
+
+    .pack-unit-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-tertiary);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .price-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .price-input-prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-tertiary);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .price-number-input {
+      padding-left: 26px;
+    }
+
+    /* Top Header Row: Back Title + New Medicine */
+    .page-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+    }
+
+    .page-header-row .page-title {
+      min-width: 0;
+    }
+
+    .new-medicine-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border: 1px solid rgba(13, 148, 136, 0.9);
+      border-radius: 11px;
+      background-color: var(--teal-bright);
+      box-shadow: 0 1px 3px rgba(13, 148, 136, 0.24);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      line-height: 1.25;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: opacity 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .new-medicine-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .new-medicine-btn:hover {
+      background-color: var(--teal-primary);
+      border-color: var(--teal-primary);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
+    }
+
+    .new-medicine-btn:active {
+      transform: scale(0.97);
+    }
+
+    .new-medicine-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.26);
+    }
+
+    /* Clean Horizontal Medicine Row (v2: Tablet Top-Right, Price Bottom-Right, Click Card to Edit) */
+    .stock-item-v2 {
+      position: relative;
+    }
+
+    .stock-item-v2 + .stock-item-v2::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 1px;
+      background-color: var(--apple-hairline);
+    }
+
+    .stock-item-v2.is-open .stock-admin-row {
+      background-color: rgba(245, 245, 247, 0.72);
+    }
+
+    .stock-admin-row {
+      position: relative;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 16px;
+      transition: background-color 0.15s ease;
+    }
+
+    .stock-admin-row.is-clickable {
+      cursor: pointer;
+    }
+
+    .stock-admin-row.is-clickable:hover {
+      background-color: rgba(245, 245, 247, 0.7);
+    }
+
+    .stock-admin-row.is-clickable:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.32);
+    }
+
+    .stock-item-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .stock-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stock-admin-brand {
+      margin: 0;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--apple-ink);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .low-stock-pill {
+      flex-shrink: 0;
+      color: #B45309;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .stock-item-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--apple-secondary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .stock-item-figures {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      min-width: 64px;
+      text-align: right;
+    }
+
+    .stock-admin-pack {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-tertiary);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .stock-admin-price {
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--apple-ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .price-rupee {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-tertiary);
+      margin-right: 1px;
+    }
+
+    .stock-row-actions-drawer {
+      padding: 0 16px 12px;
+      background-color: rgba(245, 245, 247, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .stock-v2-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border: none;
+      border-radius: 9999px;
+      background-color: rgba(15, 118, 110, 0.1);
+      color: var(--teal-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .stock-v2-edit-btn:hover {
+      background-color: rgba(15, 118, 110, 0.17);
+    }
+
+    .stock-v2-edit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .stock-v2-edit-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+    }
+
+    @media (min-width: 640px) {
+      .stock-admin-row {
+        padding: 15px 20px;
+        column-gap: 20px;
+      }
+
+      .stock-item-v2 + .stock-item-v2::before {
+        left: 20px;
+      }
+
+      .stock-item-sub {
+        font-size: 13px;
+      }
+
+      .stock-item-figures {
+        min-width: 84px;
+      }
+
+      .stock-row-actions-drawer {
+        padding: 0 20px 14px;
+      }
+    }
+
+    /* Inline Edit Card */
+    .stock-edit-card {
+      padding: 18px 20px;
+      border-color: rgba(15, 118, 110, 0.35);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+    }
+
+    .stock-edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stock-edit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--apple-hairline);
+    }
+
+    .stock-edit-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-ink);
+    }
+
+    .apple-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .apple-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .apple-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #E5E5EA;
+      transition: background-color 0.18s ease, box-shadow 0.15s ease;
+    }
+
+    .apple-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease;
+    }
+
+    .apple-switch input:checked + .apple-switch-track {
+      background-color: #D97706;
+    }
+
+    .apple-switch input:checked + .apple-switch-track::after {
+      transform: translateX(16px);
+    }
+
+    .apple-switch input:focus-visible + .apple-switch-track {
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+
+    .apple-switch-teal input:checked + .apple-switch-track {
+      background-color: var(--teal-primary);
+    }
+
+    .apple-switch-teal input:focus-visible + .apple-switch-track {
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+    }
+
+    .info-list-row-toggle {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stock-empty-card {
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--apple-tertiary);
+    }
+
+    /* Additional Info Collapsible Card */
+    .accordion-trigger {
+      width: 100%;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: rgba(245, 245, 247, 0.65);
+    }
+
+    .accordion-trigger:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.26);
+    }
+
+    .accordion-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      border-top: 1px solid var(--apple-hairline);
+    }
+
+    .info-list-row {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--apple-hairline);
+    }
+
+    .info-list-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-list-row-btn {
+      width: 100%;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .info-list-row-btn:hover {
+      background-color: rgba(245, 245, 247, 0.75);
+    }
+
+    .info-list-row-btn:focus-visible {
+      outline: none;
+      background-color: rgba(15, 118, 110, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.26);
+    }
+
+    .info-row-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-row-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--apple-tertiary);
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .info-list-row-btn:hover .info-row-chevron {
+      color: var(--teal-primary);
+      transform: translateX(2px);
+    }
+
+    .info-row-chevron-spacer {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .info-list-row-meta {
+      background-color: #FAFAFC;
+      padding: 13px 16px;
+    }
+
+    .info-list-row-meta .info-row-label,
+    .info-list-row-meta .info-row-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .info-list-row-meta .info-row-value {
+      color: var(--apple-secondary);
+    }
+
+    .info-list-row-meta .info-row-value.is-stale {
+      color: #B45309;
+    }
+
+    .info-row-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--apple-secondary);
+    }
+
+    .info-row-value {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-ink);
+      text-align: right;
+    }
+
+    .info-row-value.is-amber {
+      color: #B45309;
+    }
+
+    .info-row-value.is-stale {
+      color: #B45309;
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .accordion-trigger,
+      .info-list-row {
+        padding: 16px 20px;
+      }
+
+      .info-list-row-meta {
+        padding: 13px 20px;
+      }
+    }
+
+    .in-stock-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deleted-item {
+      position: relative;
+    }
+
+    .deleted-item + .deleted-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 1px;
+      background-color: var(--apple-hairline);
+    }
+
+    .deleted-row {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+    }
+
+    .deleted-row .stock-item-sub {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deleted-row .stock-admin-brand {
+      color: var(--apple-secondary);
+    }
+
+    .deleted-row .stock-admin-price {
+      color: var(--apple-secondary);
+    }
+
+    .deleted-item.is-open .deleted-row {
+      background-color: rgba(245, 245, 247, 0.7);
+    }
+
+    .deleted-details {
+      margin: 0;
+      padding: 4px 16px 14px;
+      background-color: rgba(245, 245, 247, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .deleted-detail {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .deleted-detail dt {
+      color: var(--apple-tertiary);
+    }
+
+    .deleted-detail dd {
+      margin: 0;
+      color: var(--apple-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .deleted-action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 479px) {
+      .deleted-row .stock-item-figures {
+        display: none;
+      }
+
+      .deleted-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .deleted-item + .deleted-item::before {
+        left: 20px;
+      }
+
+      .deleted-details {
+        padding: 4px 20px 16px;
+      }
+    }
+
+    .deleted-pill-restore,
+    .deleted-pill-remove {
+      border: none;
+      border-radius: 9999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .deleted-pill-restore {
+      background-color: rgba(15, 118, 110, 0.09);
+      color: var(--teal-deep);
+    }
+
+    .deleted-pill-restore:hover {
+      background-color: rgba(15, 118, 110, 0.16);
+    }
+
+    .deleted-pill-remove {
+      background-color: rgba(220, 38, 38, 0.07);
+      color: var(--apple-red);
+    }
+
+    .deleted-pill-remove:hover {
+      background-color: rgba(220, 38, 38, 0.14);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <main>
+      <div class="view-stack">
+        <div class="page-header-row">
+          <h1 class="page-title">
+            <a href="admin.html" class="page-back-link" title="Back to Admin">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Manage Stock</span>
+            </a>
+          </h1>
+
+          <button id="add-stock-toggle-btn" type="button" onclick="openAddStockForm()"
+            class="new-medicine-btn">
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+            </svg>
+            <span>New Medicine</span>
+          </button>
+        </div>
+
+        <section id="add-stock-card" class="grouped-card hidden">
+          <form id="add-stock-form" class="fields-body" onsubmit="saveNewStockItem(event)">
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="add-stock-brand" class="field-label">Brand Name</label>
+                <input id="add-stock-brand" type="text" required class="field-input" placeholder="e.g. Dolo 650mg" />
+              </div>
+
+              <div class="field-group">
+                <label for="add-stock-salt" class="field-label">Salt</label>
+                <input id="add-stock-salt" type="text" required class="field-input"
+                  placeholder="e.g. Paracetamol IP 650 mg" />
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="add-stock-price" class="field-label">Price</label>
+                <div class="price-input-wrap">
+                  <span class="price-input-prefix" aria-hidden="true">₹</span>
+                  <input id="add-stock-price" type="text" inputmode="decimal" required
+                    class="field-input field-input-mono price-number-input" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="add-stock-pack" class="field-label">Tablets</label>
+                <div class="pack-input-wrap">
+                  <input id="add-stock-pack" type="number" min="1" step="1" required
+                    class="field-input field-input-mono pack-number-input" placeholder="15" />
+                  <span class="pack-unit-suffix">Tablets</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stock-edit-actions">
+              <div class="stock-edit-actions-right">
+                <button type="button" onclick="closeAddStockForm()"
+                  class="btn-pill btn-pill-ghost btn-pill-sm">Cancel</button>
+                <button type="submit" class="btn-pill btn-pill-primary btn-pill-sm">Add</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Additional Information Collapsible Card -->
+        <section class="grouped-card" aria-label="Additional Information">
+          <button id="admin-info-toggle" type="button" class="accordion-trigger"
+            aria-expanded="false" aria-controls="admin-info-panel" onclick="toggleAdminInfoCard()">
+            <span>Additional Information</span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="admin-info-panel" class="accordion-panel hidden">
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('all')">
+              <span class="info-row-label">Total Stock</span>
+              <span class="info-row-action">
+                <span id="admin-info-total" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('low')">
+              <span class="info-row-label">Total Low Stock</span>
+              <span class="info-row-action">
+                <span id="admin-info-low" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="info-list-row info-list-row-btn" onclick="openFilterFromInfo('deleted')">
+              <span class="info-row-label">Total Deleted</span>
+              <span class="info-row-action">
+                <span id="admin-info-deleted" class="info-row-value">0 medicines</span>
+                <svg class="info-row-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+            <label class="info-list-row info-list-row-toggle" for="admin-toggle-tablets">
+              <span class="info-row-label">Show Tablets</span>
+              <span class="info-row-action">
+                <span class="apple-switch apple-switch-teal">
+                  <input id="admin-toggle-tablets" type="checkbox" checked onchange="toggleShowTablets(this.checked)" />
+                  <span class="apple-switch-track" aria-hidden="true"></span>
+                </span>
+                <span class="info-row-chevron-spacer" aria-hidden="true"></span>
+              </span>
+            </label>
+            <div class="info-list-row info-list-row-meta">
+              <span class="info-row-label">Stock Updated</span>
+              <span class="info-row-action">
+                <span id="admin-info-updated" class="info-row-value">8 Dec 2026</span>
+                <span class="info-row-chevron-spacer" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <div class="in-stock-section">
+          <div id="admin-stock-list" class="view-stack">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script src="admin-shared.js"></script>
+  <script>
+    let profileState = loadProfileState();
+    let stockState = loadStockState();
+    let deletedStockState = loadDeletedStockState();
+    let editingStockIndex = null;
+    let expandedStockIndex = null;
+    let currentStockFilter = 'all';
+
+    function parseLocalDate(dateStr) {
+      const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+      const parsed = new Date(dateStr);
+      return Number.isNaN(parsed.getTime())
+        ? null
+        : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    function getLastUpdatedInfo() {
+      const updatedDate = parseLocalDate(profileState.lastUpdated);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!updatedDate) {
+        return { label: 'Medicine stock is not up to date', fullLabel: 'Medicine stock is not up to date', isStale: true };
+      }
+
+      const diffDays = Math.max(0, Math.floor((today - updatedDate) / 86400000));
+      if (diffDays > 7) {
+        return { label: 'Medicine stock is not up to date', fullLabel: 'Medicine stock is not up to date', isStale: true };
+      }
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const day = updatedDate.getDate();
+      const mon = MONTHS_SHORT[updatedDate.getMonth()];
+      return {
+        label: `${day} ${mon} Updated`,
+        fullLabel: `${day} ${mon} ${updatedDate.getFullYear()}`,
+        isStale: false,
+      };
+    }
+
+    function saveStockAndSync() {
+      profileState = persistStock(profileState, stockState, deletedStockState);
+    }
+
+    function selectStockFilter(filter) {
+      const nextFilter = filter === 'low' || filter === 'deleted' ? filter : 'all';
+      currentStockFilter = nextFilter;
+      editingStockIndex = null;
+      expandedStockIndex = null;
+      expandedDeletedIndex = null;
+
+      renderAdminStockList();
+    }
+
+    function openAddStockForm() {
+      editingStockIndex = null;
+      expandedStockIndex = null;
+      document.getElementById('add-stock-card').classList.remove('hidden');
+      document.getElementById('add-stock-toggle-btn').classList.add('hidden');
+      renderAdminStockList();
+      document.getElementById('add-stock-brand').focus();
+    }
+
+    function closeAddStockForm() {
+      const form = document.getElementById('add-stock-form');
+      if (form) form.reset();
+      document.getElementById('add-stock-card').classList.add('hidden');
+      document.getElementById('add-stock-toggle-btn').classList.remove('hidden');
+    }
+
+    function normalizePackText(packStr) {
+      return String(packStr || '').replace(/\s*(?:\/|in)\s*strip\b/gi, '').trim();
+    }
+
+    function parsePackParts(packStr) {
+      const normalized = normalizePackText(packStr);
+      const match = /^\s*(\d+)\s*(.*)$/.exec(normalized);
+      if (!match) return { count: '', unit: 'Tablets' };
+      const unit = match[2].trim() || 'Tablets';
+      return { count: match[1], unit };
+    }
+
+    function formatPackFromCount(countVal, existingPack) {
+      const num = parseInt(countVal, 10);
+      if (Number.isNaN(num) || num < 1) return '';
+      const { unit } = parsePackParts(existingPack);
+      if (!existingPack || /^tablets?$/i.test(unit)) {
+        return `${num} ${num === 1 ? 'Tablet' : 'Tablets'}`;
+      }
+      if (/^capsules?$/i.test(unit)) {
+        return `${num} ${num === 1 ? 'Capsule' : 'Capsules'}`;
+      }
+      return `${num} ${unit}`;
+    }
+
+    function stripRupee(value) {
+      return String(value ?? '').replace(/₹\s*/g, '').replace(/\.00\b/g, '').trim();
+    }
+
+    function formatMrp(value) {
+      const clean = stripRupee(value);
+      return clean ? `₹${clean}` : '';
+    }
+
+    function saveNewStockItem(event) {
+      event.preventDefault();
+      const brand = document.getElementById('add-stock-brand').value.trim();
+      const salt = document.getElementById('add-stock-salt').value.trim();
+      const packCount = document.getElementById('add-stock-pack').value.trim();
+      const pack = formatPackFromCount(packCount);
+      const mrp = formatMrp(document.getElementById('add-stock-price').value);
+      if (!brand || !salt || !pack || !mrp) return;
+
+      stockState.unshift({
+        brand,
+        salt,
+        pack,
+        mrp,
+        status: 'In Stock',
+      });
+      saveStockAndSync();
+      closeAddStockForm();
+      if (currentStockFilter !== 'all') {
+        selectStockFilter('all');
+      } else {
+        renderAdminStockList();
+      }
+      showToast('Medicine added');
+    }
+
+    function startEditStock(index) {
+      closeAddStockForm();
+      expandedStockIndex = null;
+      editingStockIndex = index;
+      renderAdminStockList();
+      const brandInput = document.getElementById(`edit-stock-brand-${index}`);
+      if (brandInput) brandInput.focus();
+    }
+
+    function cancelEditStock() {
+      editingStockIndex = null;
+      renderAdminStockList();
+    }
+
+    function saveEditStock(event, index) {
+      event.preventDefault();
+      const brand = document.getElementById(`edit-stock-brand-${index}`).value.trim();
+      const salt = document.getElementById(`edit-stock-salt-${index}`).value.trim();
+      const packCount = document.getElementById(`edit-stock-pack-${index}`).value.trim();
+      const pack = formatPackFromCount(packCount, stockState[index].pack);
+      const mrp = formatMrp(document.getElementById(`edit-stock-price-${index}`).value);
+      if (!brand || !salt || !pack || !mrp) return;
+
+      const isLowStock = document.getElementById(`edit-stock-low-${index}`).checked;
+
+      stockState[index] = {
+        ...stockState[index],
+        brand,
+        salt,
+        pack,
+        mrp,
+        status: isLowStock ? 'Low Stock' : 'In Stock',
+      };
+      editingStockIndex = null;
+      saveStockAndSync();
+      renderAdminStockList();
+      showToast('Medicine updated');
+    }
+
+    function deleteStockItem(index) {
+      const [removed] = stockState.splice(index, 1);
+      if (removed) {
+        deletedStockState.unshift(removed);
+      }
+      editingStockIndex = null;
+      saveStockAndSync();
+      renderAdminStockList();
+      showToast('Moved to Recently Deleted');
+    }
+
+    function restoreDeletedStockItem(index) {
+      expandedDeletedIndex = null;
+      const [restored] = deletedStockState.splice(index, 1);
+      if (restored) {
+        stockState.unshift(restored);
+      }
+      editingStockIndex = null;
+      saveStockAndSync();
+      renderAdminStockList();
+      showToast('Medicine restored');
+    }
+
+    function clearDeletedStockItem(index) {
+      expandedDeletedIndex = null;
+      deletedStockState.splice(index, 1);
+      persistDeletedStock(deletedStockState);
+      renderAdminStockList();
+      showToast('Medicine removed');
+    }
+
+    // Compact pack label for list rows: "15 Tablets" -> "15 tablets"
+    function shortPackText(packStr) {
+      return normalizePackText(packStr)
+        .replace(/\b(Tablets?|Capsules?)\b/i, (w) => w.toLowerCase())
+        .trim();
+    }
+
+    let expandedDeletedIndex = null;
+
+    function handleDeletedKey(event, index) {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleDeletedDetails(index);
+      }
+    }
+
+    function toggleDeletedDetails(index) {
+      expandedDeletedIndex = expandedDeletedIndex === index ? null : index;
+      renderAdminStockList();
+    }
+
+    function renderPriceHtml(value) {
+      const clean = stripRupee(value);
+      return clean ? `<span class="price-rupee">₹</span>${escapeHtml(clean)}` : '';
+    }
+
+    function renderDeletedRow(med, index) {
+      const isOpen = expandedDeletedIndex === index;
+      const showTablets = profileState.showTablets !== false;
+      const packHtml = showTablets ? `<span class="stock-admin-pack">${escapeHtml(shortPackText(med.pack))}</span>` : '';
+      return `
+          <div class="deleted-item${isOpen ? ' is-open' : ''}">
+            <div class="stock-admin-row deleted-row is-clickable" role="button" tabindex="0" aria-expanded="${isOpen}"
+              aria-label="${isOpen ? 'Hide' : 'Show'} details for ${escapeHtml(med.brand)}"
+              onclick="toggleDeletedDetails(${index})" onkeydown="handleDeletedKey(event, ${index})">
+              <div class="stock-item-main">
+                <div class="stock-item-top">
+                  <p class="stock-admin-brand" title="${escapeHtml(med.brand)}">${escapeHtml(med.brand)}</p>
+                </div>
+                <p class="stock-item-sub" title="${escapeHtml(med.salt)}">${escapeHtml(med.salt)}</p>
+              </div>
+              <div class="stock-item-figures">
+                <span class="stock-admin-price">${renderPriceHtml(med.mrp)}</span>
+                ${packHtml}
+              </div>
+              <div class="deleted-action-group">
+                <button type="button" onclick="event.stopPropagation(); restoreDeletedStockItem(${index})" class="deleted-pill-restore">Restore</button>
+                <button type="button" onclick="event.stopPropagation(); clearDeletedStockItem(${index})" class="deleted-pill-remove">Remove</button>
+              </div>
+            </div>
+            ${isOpen ? `
+            <dl class="deleted-details">
+              <div class="deleted-detail"><dt>Name</dt><dd>${escapeHtml(med.brand) || '—'}</dd></div>
+              <div class="deleted-detail"><dt>Salt</dt><dd>${escapeHtml(med.salt) || '—'}</dd></div>
+              <div class="deleted-detail"><dt>Price</dt><dd>${renderPriceHtml(med.mrp) || '—'}</dd></div>
+              <div class="deleted-detail"><dt>Pack</dt><dd>${escapeHtml(normalizePackText(med.pack)) || '—'}</dd></div>
+            </dl>` : ''}
+          </div>
+        `;
+    }
+
+    function setAdminInfoOpen(isOpen) {
+      const btn = document.getElementById('admin-info-toggle');
+      const panel = document.getElementById('admin-info-panel');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', String(isOpen));
+      panel.classList.toggle('hidden', !isOpen);
+    }
+
+    function toggleAdminInfoCard() {
+      const btn = document.getElementById('admin-info-toggle');
+      if (!btn) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      setAdminInfoOpen(!isExpanded);
+    }
+
+    function openFilterFromInfo(filter) {
+      setAdminInfoOpen(false);
+      selectStockFilter(filter);
+    }
+
+    function toggleShowTablets(isShown) {
+      profileState = { ...profileState, showTablets: Boolean(isShown) };
+      persistProfile(profileState);
+      renderAdminStockList();
+      showToast(isShown ? 'Tablets shown' : 'Tablets hidden');
+    }
+
+    function updateAdminInfoCard() {
+      const totalEl = document.getElementById('admin-info-total');
+      const lowEl = document.getElementById('admin-info-low');
+      const deletedEl = document.getElementById('admin-info-deleted');
+      const tabletsToggleEl = document.getElementById('admin-toggle-tablets');
+      const updatedEl = document.getElementById('admin-info-updated');
+
+      if (tabletsToggleEl) {
+        tabletsToggleEl.checked = profileState.showTablets !== false;
+      }
+
+      if (totalEl) {
+        const totalCount = stockState.length;
+        totalEl.textContent = `${totalCount} ${totalCount === 1 ? 'medicine' : 'medicines'}`;
+      }
+
+      if (lowEl) {
+        const lowCount = stockState.filter((m) => m.status === 'Low Stock').length;
+        lowEl.textContent = `${lowCount} ${lowCount === 1 ? 'medicine' : 'medicines'}`;
+        lowEl.classList.toggle('is-amber', lowCount > 0);
+      }
+
+      if (deletedEl) {
+        const deletedCount = deletedStockState.length;
+        deletedEl.textContent = `${deletedCount} ${deletedCount === 1 ? 'medicine' : 'medicines'}`;
+      }
+
+      if (updatedEl) {
+        const { fullLabel, isStale } = getLastUpdatedInfo();
+        updatedEl.textContent = fullLabel;
+        updatedEl.classList.toggle('is-stale', isStale);
+      }
+    }
+
+    function toggleStockRowActions(index) {
+      expandedStockIndex = expandedStockIndex === index ? null : index;
+      renderAdminStockList();
+    }
+
+    function handleStockRowKey(event, index) {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleStockRowActions(index);
+      }
+    }
+
+    function renderAdminStockList() {
+      updateAdminInfoCard();
+      const container = document.getElementById('admin-stock-list');
+
+      const isDeletedView = currentStockFilter === 'deleted';
+
+      const visibleEntries = isDeletedView
+        ? deletedStockState.map((med, index) => ({ med, index }))
+        : stockState
+          .map((med, index) => ({ med, index }))
+          .filter(({ med }) => currentStockFilter === 'all' || med.status === 'Low Stock');
+
+      if (visibleEntries.length === 0) {
+        const emptyText = isDeletedView
+          ? 'No recently deleted medicines.'
+          : currentStockFilter === 'low'
+            ? 'No low stock medicines right now.'
+            : 'No medicines found.';
+        container.innerHTML = `<section class="grouped-card"><div class="stock-empty-card">${emptyText}</div></section>`;
+        return;
+      }
+
+      if (isDeletedView) {
+        container.innerHTML = `<section class="grouped-card">${visibleEntries
+          .map(({ med, index }) => renderDeletedRow(med, index))
+          .join('')}</section>`;
+        return;
+      }
+
+      const renderDisplayRow = (med, index) => {
+        const isLow = med.status === 'Low Stock';
+        const isOpen = expandedStockIndex === index;
+        const lowPill = isLow && currentStockFilter !== 'low' ? '<span class="low-stock-pill">Low</span>' : '';
+        const showTablets = profileState.showTablets !== false;
+        const packHtml = showTablets ? `<span class="stock-admin-pack">${escapeHtml(shortPackText(med.pack))}</span>` : '';
+
+        return `
+        <div class="stock-item-v2${isOpen ? ' is-open' : ''}">
+          <div class="stock-admin-row is-clickable${isLow ? ' is-low-stock' : ''}" role="button" tabindex="0"
+            aria-expanded="${isOpen}" aria-label="${escapeHtml(med.brand)} — tap for Edit option"
+            onclick="toggleStockRowActions(${index})" onkeydown="handleStockRowKey(event, ${index})">
+            <div class="stock-item-main">
+              <div class="stock-item-top">
+                <p class="stock-admin-brand" title="${escapeHtml(med.brand)}">${escapeHtml(med.brand)}</p>
+                ${lowPill}
+              </div>
+              <p class="stock-item-sub">${escapeHtml(med.salt)}</p>
+            </div>
+            <div class="stock-row-right">
+              ${packHtml}
+              <span class="stock-admin-price">${renderPriceHtml(med.mrp)}</span>
+            </div>
+          </div>
+          ${isOpen ? `
+          <div class="stock-row-actions-drawer">
+            <button type="button" class="stock-v2-edit-btn" aria-label="Edit ${escapeHtml(med.brand)}"
+              onclick="event.stopPropagation(); startEditStock(${index})">Edit</button>
+          </div>` : ''}
+        </div>
+      `;
+      };
+
+      const renderEditCard = (med, index) => {
+        const { count: packCount, unit: packUnit } = parsePackParts(med.pack);
+        return `
+        <section class="grouped-card stock-edit-card">
+          <form class="stock-edit-form" onsubmit="saveEditStock(event, ${index})">
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="edit-stock-brand-${index}" class="field-label">Brand Name</label>
+                <input id="edit-stock-brand-${index}" type="text" required class="field-input"
+                  value="${escapeHtml(med.brand)}" />
+              </div>
+
+              <div class="field-group">
+                <label for="edit-stock-salt-${index}" class="field-label">Salt</label>
+                <input id="edit-stock-salt-${index}" type="text" required class="field-input"
+                  value="${escapeHtml(med.salt)}" />
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="edit-stock-price-${index}" class="field-label">Price</label>
+                <div class="price-input-wrap">
+                  <span class="price-input-prefix" aria-hidden="true">₹</span>
+                  <input id="edit-stock-price-${index}" type="text" inputmode="decimal" required
+                    class="field-input field-input-mono price-number-input"
+                    value="${escapeHtml(stripRupee(med.mrp))}" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="edit-stock-pack-${index}" class="field-label">${/^capsules?$/i.test(packUnit) ? 'Capsules' : /^tablets?$/i.test(packUnit) ? 'Tablets' : 'Pack'}</label>
+                <div class="pack-input-wrap">
+                  <input id="edit-stock-pack-${index}" type="number" min="1" step="1" required
+                    class="field-input field-input-mono pack-number-input"
+                    value="${escapeHtml(packCount)}" />
+                  <span class="pack-unit-suffix">${escapeHtml(packUnit)}</span>
+                </div>
+              </div>
+            </div>
+
+            <label class="toggle-row" for="edit-stock-low-${index}">
+              <span class="toggle-label">Low Stock</span>
+              <span class="apple-switch">
+                <input id="edit-stock-low-${index}" type="checkbox" ${med.status === 'Low Stock' ? 'checked' : ''} />
+                <span class="apple-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <div class="stock-edit-actions">
+              <button type="button" onclick="deleteStockItem(${index})"
+                class="btn-pill btn-pill-danger btn-pill-sm">Delete</button>
+              <div class="stock-edit-actions-right">
+                <button type="button" onclick="cancelEditStock()"
+                  class="btn-pill btn-pill-ghost btn-pill-sm">Cancel</button>
+                <button type="submit" class="btn-pill btn-pill-primary btn-pill-sm">Save</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      `;
+      };
+
+      const blocks = [];
+      let rowBuffer = [];
+
+      visibleEntries.forEach(({ med, index }) => {
+        if (editingStockIndex === index) {
+          if (rowBuffer.length > 0) {
+            blocks.push(`<section class="grouped-card">${rowBuffer.join('')}</section>`);
+            rowBuffer = [];
+          }
+          blocks.push(renderEditCard(med, index));
+        } else {
+          rowBuffer.push(renderDisplayRow(med, index));
+        }
+      });
+
+      if (rowBuffer.length > 0) {
+        blocks.push(`<section class="grouped-card">${rowBuffer.join('')}</section>`);
+      }
+
+      container.innerHTML = blocks.join('');
+    }
+
+    renderAdminStockList();
+  </script>
+</body>
+
+</html>
